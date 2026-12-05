@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Exercises to Rewire the Brain and Change Your Life · Rooted&amp;Open</title>
+<meta name="description" content="For a long time doctors and scientist believed that once an individual reached adulthood the brain was not able to change, unless a person was exposed to a disease or aging. We now know…">
+<link rel="canonical" href="https://rootedandopen.com/library/exercises-to-rewire-the-brain">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rooted&amp;Open">
+<meta property="og:title" content="Simple Exercises to Rewire the Brain and Change Your Life · Rooted&amp;Open">
+<meta property="og:description" content="For a long time doctors and scientist believed that once an individual reached adulthood the brain was not able to change, unless a person was exposed to a disease or aging. We now know…">
+<meta property="og:url" content="https://rootedandopen.com/library/exercises-to-rewire-the-brain">
+<meta property="og:image" content="https://rootedandopen.com/images/bee08d5e43378f2142c763e3f7c12a2a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142e37">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap">
+<link rel="preload" href="/assets/fonts/ProzaLibre-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/components.css">
+<style>
+body{margin:0;background:#faf8f5}
+a{color:#2b5663}a:hover{color:#142e37}
+@keyframes ro-up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes ro-fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ro-drift{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes ro-reveal{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes ro-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ro-line{display:block;overflow:hidden;padding:.16em .12em .2em;margin:-.16em -.12em -.2em}
+.ro-line-in{display:inline-block;animation:ro-up 1.15s cubic-bezier(.19,1,.22,1) both}
+.ro-fade{animation:ro-fade 1s cubic-bezier(.2,.7,.2,1) both}
+.ro-drift{animation:ro-drift 3s cubic-bezier(.2,.7,.2,1) both}
+.ro-in{animation:ro-in .5s cubic-bezier(.2,.7,.2,1) both}
+.ro-nav .ro-link{position:relative}
+.ro-nav .ro-link::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.ro-nav .ro-link:hover::after,.ro-nav .ro-link[aria-current="page"]::after{transform:scaleX(1)}
+.ro-chip{transition:background-color .25s ease,color .25s ease,border-color .25s ease;cursor:pointer}
+.ro-chip:hover{border-color:#2b5663}
+.ro-chip:focus-visible,.ro-field:focus-visible{outline:2px solid #2b5663;outline-offset:2px}
+.ro-imgwrap{display:block;overflow:hidden}
+.ro-imgwrap img{display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ro-hcard:hover .ro-imgwrap img{transform:scale(1.05)}
+.ro-hrow{transition:transform .35s ease}
+.ro-hrow:hover{transform:translateX(8px)}
+@supports (animation-timeline: view()){
+.ro-reveal{animation:ro-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@property --hdr-min{syntax:"<integer>";inherits:true;initial-value:0}
+@keyframes ro-hdr-min{from{--hdr-min:0}to{--hdr-min:1}}
+.ro-hdr{position:sticky;top:0;z-index:30;height:0}
+.ro-bar{display:flex;justify-content:center;color:#f6f2f9;background:rgba(250,248,245,0);box-shadow:0 1px 0 rgba(20,46,55,0);transition:background-color .5s ease,color .5s ease,box-shadow .5s ease,-webkit-backdrop-filter .5s ease,backdrop-filter .5s ease}
+.ro-bar-in{width:100%;max-width:1360px;box-sizing:border-box;padding:28px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;transition:padding .5s cubic-bezier(.2,.7,.2,1)}
+.ro-logo{font-family:var(--font-serif);font-size:28px;line-height:32px;font-weight:400;color:inherit;text-decoration:none;transition:font-size .5s cubic-bezier(.2,.7,.2,1)}
+.ro-logo:hover{color:inherit}
+.ro-nav .ro-link{color:inherit;text-decoration:none}
+.ro-nav .ro-link:hover{color:inherit;opacity:.75}
+.ro-hdr .ro-btn{min-height:34px;padding:0 16px;font-size:13px;line-height:16px;transition:min-height .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),font-size .5s cubic-bezier(.2,.7,.2,1),background-color .15s ease}
+@supports (animation-timeline: scroll()){
+.ro-hdr{animation:ro-hdr-min linear both;animation-timeline:scroll(root);animation-range:0px 80px}
+@container style(--hdr-min: 1){
+.ro-bar{background:rgba(250,248,245,.82);color:#142e37;box-shadow:0 1px 0 rgba(20,46,55,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ro-bar-in{padding:12px 24px}
+.ro-logo{font-size:22px}
+.ro-hdr .ro-btn{min-height:28px;padding:0 12px;font-size:12px}
+}
+}
+@supports not (animation-timeline: scroll()){
+.ro-bar{background:rgba(20,46,55,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ro-bar-in{padding:14px 24px}
+}
+
+.ro-bar{background:rgba(250,248,245,.92);color:#142e37}
+.ro-post-head{max-width:760px;margin:0 auto;padding:200px 24px 56px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.ro-post-head h1{margin:0;font-family:var(--font-serif);font-size:clamp(2.5rem,5vw,4rem);line-height:1.08;font-weight:300;letter-spacing:-0.02em;color:var(--text-primary);text-wrap:balance}
+.ro-eyebrow{margin:0;font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--water-700)}
+.ro-back{align-self:flex-start;font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--water-700);text-decoration:none}
+.ro-back:hover{text-decoration:underline}
+.ro-prose{max-width:760px;margin:0 auto;padding:0 24px 120px;box-sizing:border-box;font:var(--text-body);color:var(--text-primary);overflow-wrap:anywhere}
+.ro-prose p{margin:0 0 1.15em}
+.ro-prose h2,.ro-prose h3,.ro-prose h4{margin:1.8em 0 .6em;font-family:var(--font-serif);font-weight:300;line-height:1.2;color:var(--text-primary)}
+.ro-prose h2{font-size:34px}.ro-prose h3{font-size:28px}.ro-prose h4{font-size:24px}
+.ro-prose ul,.ro-prose ol{margin:0 0 1.15em;padding-left:1.4em}
+.ro-prose li{margin:.35em 0}.ro-prose li p{margin:0}
+.ro-prose strong{font-weight:600}
+.ro-prose a{color:var(--water-700);text-decoration:underline;text-underline-offset:3px}
+.ro-prose blockquote{margin:1.5em 0;padding-left:20px;border-left:2px solid var(--iris-300)}
+.ro-related{max-width:1200px;margin:0 auto;padding:96px 24px 160px;border-top:1px solid var(--border-strong);display:flex;flex-direction:column;gap:40px;box-sizing:border-box}
+.ro-related h2{margin:0;font-family:var(--font-serif);font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.1;font-weight:300}
+.ro-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.ro-related-grid a{display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--border-strong);text-decoration:none;color:var(--text-primary)}
+.ro-related-grid a span:first-child{font-size:14px;line-height:20px;color:var(--text-muted)}
+.ro-related-grid a span:last-child{font:var(--text-body);font-size:19px}
+.ro-related-grid a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+
+.ro-skip{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:9999px;background:#142e37;color:#faf8f5;font-family:var(--font-display);font-size:14px;font-weight:600;text-decoration:none}
+.ro-skip:focus{top:16px;color:#faf8f5}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* the scroll-driven header tint is off for reduced motion, so keep the bar readable */
+@media (prefers-reduced-motion: reduce){.ro-bar{background:rgba(250,248,245,.95)!important;color:#142e37!important}}
+/* canvas sections set 0 side padding at 1200px; give them a gutter on smaller screens */
+@media (max-width: 1260px){main section#work,main [style*="padding-left: 0px"],main [style*="padding-right: 0px"]{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}main section,main section > div{box-sizing:border-box}}
+/* mobile menu */
+.ro-menu-btn{display:none;align-items:center;gap:8px;min-height:40px;padding:0 4px;border:0;background:transparent;color:inherit;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ro-menu-btn svg{display:block}
+.ro-menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width: 860px){
+.ro-menu-btn{display:inline-flex}
+.ro-bar-in{flex-wrap:wrap}
+.ro-hdr .ro-nav{display:none!important;flex-basis:100%;flex-direction:column;align-items:flex-start!important;gap:20px!important;padding:16px 0 24px}
+.ro-hdr.is-open .ro-bar{background:rgba(20,46,55,.97);color:#f6f2f9}
+.ro-hdr.is-open .ro-nav{display:flex!important}
+}
+</style>
+</head>
+<body>
+<a class="ro-skip" href="#main">Skip to content</a>
+<div style="background: var(--linen-50); color: var(--text-primary); font-family: var(--font-text);">
+  <header class="ro-hdr">
+    <div class="ro-bar">
+      <div class="ro-bar-in">
+      <a class="ro-logo" href="/">Rooted&amp;Open</a>
+      <button class="ro-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg></button>
+      <nav id="site-nav" class="ro-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">
+        <a class="ro-link" href="/about">About</a>
+        <a class="ro-link" href="/offerings">Offerings</a>
+        <a class="ro-link" href="/library" aria-current="page">Library</a>
+        <a class="ro-link" href="https://rtc-rooted-and-open.familiarolm3.chatgpt.site/" target="_blank" rel="noopener" aria-label="RTC Method (opens the course site in a new tab)" style="display: inline-flex; align-items: center; gap: 6px;">RTC Method<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+        <a class="ro-btn ro-btn-secondary" href="mailto:rootedandopen@gmail.com?subject=Session%20request">Request a session</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+<main id="main">
+  <article>
+    <header class="ro-post-head">
+      <a class="ro-back" href="/library">← Library</a>
+      <p class="ro-eyebrow">August 3, 2016 · Body</p>
+      <h1>Simple Exercises to Rewire the Brain and Change Your Life</h1>
+    </header>
+    <div class="ro-prose">
+<p>For a long time doctors and scientist believed that once an individual reached adulthood the brain was not able to change, unless a person was exposed to a disease or aging. We now know that this is not true. The brain is plastic and incredibly dynamic. It potentially has an unlimited ability to change throughout a person’s life. Science now says that at any age new neural pathways can be created and refined, and gray matter can actually be thickened. This means that we can move from habitual negative feelings states to an expanded experience of emotional well being and happiness in our lives.</p>
+<p>Below are three ways that you can start right now at home or with a practitioner to change the architecture of your brain and rewire it for healing and happiness. However, there are many more activities like yoga, art, writing, EMDR, working with a counselor, to just name a few, that can be used to rewire the brain. This is just a list of places to start that don’t cost a thing and are easy to learn.</p>
+<p><strong>Mindsight</strong></p>
+<p>Mindsight is a very powerful exercise to help build specific circuits in the brain, it repairs neuroplasticity and helps to grow connections among neurons. These activities help create energy in our brain. This energy helps to reconnect areas of the brain that are less connected due to adversity and trauma.</p>
+<p><br>“"Mindsight" is a term coined by<a href="http://www.drdansiegel.com/about/mindsight/" rel="noopener" target="_blank"> Dr. Dan Siegel </a>to describe our human capacity to perceive the mind of the self and others. It is a powerful lens through which we can understand our inner lives with more clarity, integrate the brain, and enhance our relationships with others. Mindsight is a kind of focused attention that allows us to see the internal workings of our own minds. It helps us get ourselves off of the autopilot of ingrained behaviors and habitual responses. It lets us “name and tame” the emotions we are experiencing, rather than being overwhelmed by them.”</p>
+<p>You can think of Mindsight as the ability to see and truly know your brain. When you are practicing mindsight you learn how to cultivate three things, insight, empathy, and integration. The first, insight, is the idea of having the ability to sense your own inner life, it’s the self-awareness or self-knowing piece. The second, empathy, is the ability to understand how another person is feeling by sensing his or her inner life. The last, integration helps a person approach challenges reflectively and this helps a person interact in healthy ways. Integration also helps a person to connect the past, present, and future in a coherent way.</p>
+<p>Mindsight is important to cultivate because when you are aware of what you are feeling and are in tune with your inner world you are able to recognize when you are getting activated, upset, or reactive. You notice that your heart rate is going up, your hands are sweating, and your muscles are tensing. When you see these signs within yourself, you are able to pause, take a breath, step away, and do whatever self-care practice to help you calm down.</p>
+<p>Dan Siegel says, “Mindsight enables us to go beyond ‘being sad’ or ‘being angry’ and to recognize that we have these feelings of sadness or anger, see that they are not the totality of who we are, accept, them for what they are, and then allow them to transform so they do not lead to depression or anger or rage.”</p>
+<p>To begin building mindsight, simply start reflecting on your inner life and feelings during conversations. Randomly throughout the day close your eyes and ask yourself. “What am I sensing in my body? What feelings are inside me right now? Any physical sensations?” If you get angry pause, tune into the body, where are the sensations of anger in your body. Notice your thoughts and try to simply take some deep breaths to calm yourself down and slow your thoughts.</p>
+<p><strong>Meditation</strong></p>
+<p>Meditation helps to change our brain and bring it back online. People who meditate are able to recover faster from stress and are less reactive to stress. Meditation can help you learn to calm your mind. It also increases emotional and physical well-being. It has been shown to help individuals regulate emotions, respond flexibly to others, evaluate options, and make appropriate decisions. It increases empathy, self-reflection, and helps relieve feelings of fearfulness. Also, meditation can help repopulate the brain with gray matter and neurons that get prune when you are a child faced with stress and trauma.</p>
+<p>When you breathe deeply and bring oxygen into your lungs, that oxygen travels throughout the body, into the cells, where it supports all life-giving biological pathways. As you breathe in and out with long slow breaths through mindful breathing, you also strengthen and recharge the activity of your underactive parasympathetic nervous system. This is important because there is no medication you can take to boost the parasympathetic system. This system controls large amounts of automatic processes such as digestion, respiration, and heart rate. With the sympathetic nervous system it conserves the body’s energy by bringing bodily functions back to homeostasis, especially after a fight or flight response is activated.</p>
+<p>To establish a simple regular meditation practice try to find a consistent time of day that you can sit for at least 5 minutes. In the beginning meditation is not about doing it “right.” It is more about developing a regular practice and getting used to whatever technique you choose. Which leads me to the second suggestion, find a technique that you are drawn to and stick with it. I prefer a simple mindfulness meditation. However, there are many techniques all are powerful and effective.</p>
+<p><em>Here is a mindfulness meditation.</em></p>
+<p>Sit comfortably. Close your eyes. Take several deep breaths. With each breath consciously let go of the day and any thoughts. Relax the body, face, shoulder, neck, hands, belly, and legs. Scan the body for anyplace you are holding tension. When you find a tight area consciously release body tension by breathing into that area. Take as long as you want for this first part. No rush. This is about relaxing the mind and tuning into the body. Now tune into the sounds around you, open your senses, feel the space in and around you. Don’t judge, just tune in, notice. Now choose to anchor your attention. This anchor can your breath, the rise of your chest, your heart beat, sensations in your hands or feet, sounds around you, choose anything to anchor your focus on. Stay focused on your anchor as you breathe deeply. If your awareness shifts or you start thinking just come back to your anchor. Try not to judge what is happening around you or inside your body, simply notice it and let it go, coming back to your anchor and back to your breath.</p>
+<p><strong>Guided Imagery/Visualizations</strong></p>
+<p>Guided Visualization (also called guided imagery or creative visualization) is the technique of focusing your imagination on healing your past or present, or focusing on behaviors or events you’d like to have occur in your life. It involves using visual, auditory, olfactory senses, memory, mood, emotions and imagination.</p>
+<p>The practice is based on the idea that your body and mind are connected. By providing positive pictures, creative imagery and self-suggestion, visualization can change emotions that subsequently have a physical effect on the body. Guided visualizations change your neural structure. This happens because when you practice guided visualizations you engage mostly the right hemisphere of the brain. This is an important area to work with because it is responsible for mental processing to rewire old patterns.</p>
+<p>The other important part of visualization is that your brain does not know that it isn’t real. It will experience imagery as if it is really happening. Therefore, these experiences can be used to enhance your life or any performance. Essentially, mental imagery fools the brain into believing you are actually doing the thing you are imagining. It is thought that this happens because it creates bodily memory within us, which creates physical and neurobiological changes.</p>
+<p>An easy way to integrate visualization practice into your life is to add it to your daily meditation practice. Towards the end of your meditation take a couple minutes to visualize what it is you are wanting to create in your life. If that feels too much at first then at night while you are lying in bed take about 5 minutes to visualize. Whenever you do it, try to focus your energy on something you really need to change in your life or something you want to call into your life.</p>
+<p>As an example let’s say you want to change your negative reaction to your spouse’s behavior. As you are lying in bed think about what you are wanting to create, heal or change in that situation. Close your eyes, calm your breath and start to visualize being faced with the situation that upsets you. See yourself, see your partner, notice your surroundings, bring as much of your senses on line with the visualization. Now see yourself reacting or behaving in a way that would feel better for you. Don’t over think it. Don’t try to say “but…” Get out of your thoughts. This is about being playful and curious. When you see yourself behaving as you would like, what happens? Whenever you visualize try not to control the outcome, just see yourself doing what it is you would like to do. Try to bring in as much information from your senses and your body as possible, while being open to whatever information comes. When you feel complete open your eyes and trust that you are creating new neural pathways for change.</p>
+    </div>
+  </article>
+  <section class="ro-related" aria-labelledby="more-h">
+    <h2 id="more-h">More from the library</h2>
+    <div class="ro-related-grid">
+      <a href="/library/tre-trauma-release-exercises"><span>January 27, 2026 · Body</span><span>TRE (trauma release exercises)</span></a>
+      <a href="/library/embodiment-reconnecting-mind-body-and-presence"><span>January 23, 2026 · Body</span><span>Embodiment: Reconnecting Mind, Body, and Presence</span></a>
+      <a href="/library/sauna-for-the-nervous-system"><span>January 15, 2026 · Body</span><span>The Benefits of Sauna for the Nervous System: A Middle-Aged Woman’s Weekly Ritual for Regulation</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <section id="contact" data-theme="dark" style="background: var(--water-900); color: var(--water-100);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 160px 24px 64px; display: flex; flex-direction: column; gap: 40px;">
+      <h2 class="ro-reveal" style="margin: 0; font-family: var(--font-serif); font-size: clamp(3.5rem, 6.5vw, 5.5rem); line-height: 0.92; font-weight: 300; letter-spacing: -0.035em; color: #faf8f5;">Begin with a <em style="font-style: italic;">conversation.</em></h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; border-top: 1px solid var(--water-700);">
+        <span style="font: var(--text-body);">rootedandopen@gmail.com · (541) 306-8466 · Bend, Oregon</span>
+        <a class="ro-btn ro-btn-primary" href="mailto:rootedandopen@gmail.com?subject=Session%20request">Request a session</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 80px; font-size: 14px; line-height: 22px; color: var(--water-300);">
+        <span style="font-family: var(--font-serif); font-size: 22px; line-height: 28px; color: #faf8f5;">Rooted&amp;Open</span>
+        <span>Shanti O'Connor, MS, NCC</span>
+      </div>
+    </div>
+  </section>
+</footer>
+</div>
+<script>
+(function () {
+  var hdr = document.querySelector('.ro-hdr'), btn = hdr && hdr.querySelector('.ro-menu-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var open = hdr.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  hdr.querySelectorAll('.ro-nav a').forEach(function (a) { a.addEventListener('click', function () { hdr.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }); });
+})();
+</script>
+</body>
+</html>

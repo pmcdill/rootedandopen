@@ -95,6 +95,8 @@ a{color:#2b5663}a:hover{color:#142e37}
 .ro-skip:focus{top:16px;color:#faf8f5}
 img{max-width:100%}
 [hidden]{display:none!important}
+/* the scroll-driven header tint is off for reduced motion, so keep the bar readable */
+@media (prefers-reduced-motion: reduce){.ro-bar{background:rgba(250,248,245,.95)!important;color:#142e37!important}}
 /* canvas sections set 0 side padding at 1200px; give them a gutter on smaller screens */
 @media (max-width: 1260px){main section#work,main [style*="padding-left: 0px"],main [style*="padding-right: 0px"]{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}main section,main section > div{box-sizing:border-box}}
 /* mobile menu */

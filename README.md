@@ -5,7 +5,8 @@ Static site for Shanti O'Connor, MS, NCC. Hosted on Vercel; output lives in `sit
 ## Layout
 - `site/` — the built, deployable site (HTML, CSS, fonts, images). Vercel serves this folder.
 - `tools/build.py` — regenerates `site/` from the Claude design canvas export.
-- `static/` — favicon, robots.txt, sitemap.xml (copied into `site/` on build).
+- `content/posts.json` — the 38 blog posts migrated from the old Squarespace blog (title, date, topic, excerpt, HTML body). Each becomes `/library/<slug>`; old `/blog/...` URLs redirect in `vercel.json`. Add or edit posts here, then rebuild.
+- `static/` — favicon and robots.txt (copied into `site/` on build; the sitemap is generated).
 - `vercel.json` — clean URLs, cache headers, and redirects from the old WordPress paths.
 
 ## Updating

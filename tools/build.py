@@ -4,13 +4,23 @@
 Usage: python3 tools/build.py <canvas-project-dir> <blob-dir>
 Writes the finished site into ./site
 """
-import html, json, re, shutil, sys
+import datetime, html, json, re, shutil, sys
 from pathlib import Path
 from PIL import Image
 
 SRC = Path(sys.argv[1])
 BLOBS = Path(sys.argv[2])
-OUT = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "site"
+# Blog posts migrated from the old Squarespace site (see README). Newest first.
+POSTS = sorted(json.loads((ROOT / "content" / "posts.json").read_text()), key=lambda p: p["date"], reverse=True)
+TOPICS = ["All"] + sorted({p["topic"] for p in POSTS})
+FEATURED_IMG = ("c28950775323235a83f9b813dd50bf4b", "Two people at a white table, one holding a mug in both hands")
+ROWS_SHOWN = 15
+
+def fmt_date(d):
+    dt = datetime.date.fromisoformat(d)
+    return f"{dt:%B} {dt.day}, {dt.year}"
 
 EMAIL = "rootedandopen@gmail.com"
 MAIL_SESSION = f"mailto:{EMAIL}?subject=Session%20request"
@@ -88,8 +98,8 @@ def transform(markup):
     markup = re.sub(r'<img (?![^>]*class="ro-drift")', '<img loading="lazy" decoding="async" ', markup)
     return markup
 
-def head(file, title, desc, url, styles):
-    og = OG_IMAGE[file]
+def head(file, title, desc, url, styles, og=None, kind="website"):
+    og = og or OG_IMAGE[file]
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -98,7 +108,7 @@ def head(file, title, desc, url, styles):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="Rooted&amp;Open">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -119,6 +129,8 @@ def head(file, title, desc, url, styles):
 .ro-skip:focus{{top:16px;color:#faf8f5}}
 img{{max-width:100%}}
 [hidden]{{display:none!important}}
+/* the scroll-driven header tint is off for reduced motion, so keep the bar readable */
+@media (prefers-reduced-motion: reduce){{.ro-bar{{background:rgba(250,248,245,.95)!important;color:#142e37!important}}}}
 /* canvas sections set 0 side padding at 1200px; give them a gutter on smaller screens */
 @media (max-width: 1260px){{main section#work,main [style*="padding-left: 0px"],main [style*="padding-right: 0px"]{{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}}main section,main section > div{{box-sizing:border-box}}}}
 /* mobile menu */
@@ -257,42 +269,65 @@ def about(body, script):
     return body, js, css
 
 def library(body, script):
-    posts = [p for p in eval(re.search(r'var all = (\[.*?\]);', script, re.S)[1]) if not p[0].startswith('[')]
-    topics = ['All'] + sorted({p[2] for p in posts})
     m = re.search(r'<sc-for list="\{\{chips\}\}" as="c">\s*(.*?)\s*</sc-for>', body, re.S)
     chips = []
-    for t in topics:
+    for t in TOPICS:
         c = m[1].replace('aria-pressed="{{c.pressed}}" onClick="{{c.pick}}"', f'aria-pressed="{"true" if t == "All" else "false"}" data-topic="{t}"')
         c = c.replace(' border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}};', ' border: 1.5px solid;')
         chips.append(c.replace('{{c.label}}', t))
     body = body[:m.start()] + "\n".join(chips) + body[m.end():]
     m = re.search(r'<sc-for list="\{\{posts\}\}" as="p">\s*(.*?)\s*</sc-for>', body, re.S)
+    if '<a class="ro-hrow ro-in" href="#posts"' not in m[1]:
+        raise SystemExit("library: post row markup changed; update tools/build.py")
     rows = []
-    for d, title, topic in posts:
-        r = m[1].replace('<a class="ro-hrow ro-in" href="#posts"', f'<article class="ro-in" data-topic="{topic}"').replace('</a>', '</article>')
-        r = r.replace('{{p.date}}', d).replace('{{p.title}}', html.escape(title)).replace('{{p.topic}}', topic)
+    for i, p in enumerate(POSTS[1:]):
+        more = ' data-more hidden' if i >= ROWS_SHOWN else ''
+        r = m[1].replace('<a class="ro-hrow ro-in" href="#posts"', f'<a class="ro-hrow ro-in ro-post" href="/library/{p["slug"]}" data-topic="{p["topic"]}"{more}')
+        r = r.replace('{{p.date}}', fmt_date(p["date"])).replace('{{p.title}}', html.escape(p["title"])).replace('{{p.topic}}', p["topic"])
         rows.append(r)
     body = body[:m.start()] + "\n".join(rows) + body[m.end():]
-    body = re.sub(r'<sc-if value="\{\{empty\}\}">\s*(<p )(.*?)</sc-if>', r'\1data-empty hidden \2', body, flags=re.S)
+    body = re.sub(r'<sc-if value="\{\{empty\}\}">\s*(<p )(.*?</p>)\s*</sc-if>',
+                  r'\1data-empty hidden \2' + f'\n    <div style="padding-top: 8px;"><button class="ro-btn ro-btn-quiet" type="button" data-show-all>Show all {len(POSTS) - 1} posts</button></div>', body, flags=re.S)
     # newsletter: email link instead of a form until a list provider is chosen
     body = re.sub(r'<sc-if value="\{\{sent\}\}">.*?</sc-if>\s*<sc-if value="\{\{notSent\}\}">.*?</sc-if>',
                   f'<a class="ro-btn ro-btn-primary" href="{MAIL_LETTERS}">Email me to join the list</a>', body, flags=re.S)
-    # featured post: not a link until posts are migrated
-    body = body.replace('<a class="ro-hcard ro-reveal" href="#posts"', '<article class="ro-hcard ro-reveal"')
-    body = re.sub(r'(<article class="ro-hcard ro-reveal".*?)\s*<span style="padding-top: 4px;"><span class="ro-btn ro-btn-quiet">Read the post</span></span>(.*?)</a>', r'\1\2</article>', body, flags=re.S)
-    js = '''<script>
+    # featured card = newest post
+    f = POSTS[0]
+    card = f"""<a class="ro-hcard ro-reveal" href="/library/{f['slug']}" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px 64px; color: var(--water-900); text-decoration: none;">
+      <span class="ro-imgwrap" style="flex: 0 1 440px; min-width: 0; min-height: 260px; position: relative; border-radius: 28px;"><img src="/_blob/{FEATURED_IMG[0]}" alt="{FEATURED_IMG[1]}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"></span>
+      <span style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+        <span style="font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--water-700);">Latest · {fmt_date(f['date'])} · {f['topic']}</span>
+        <span style="font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">{html.escape(f['title'])}</span>
+        <span style="font: var(--text-body); color: var(--water-700);">{html.escape(f['excerpt'])}</span>
+        <span style="padding-top: 4px;"><span class="ro-btn ro-btn-quiet">Read the post</span></span>
+      </span>
+    </a>"""
+    body, n = re.subn(r'<a class="ro-hcard ro-reveal" href="#posts".*?</a>', lambda _: card, body, count=1, flags=re.S)
+    if not n:
+        raise SystemExit("library: featured card markup changed; update tools/build.py")
+    js = """<script>
 (function () {
-  var chips = document.querySelectorAll('[data-topic].ro-chip'), rows = document.querySelectorAll('article[data-topic]'), empty = document.querySelector('[data-empty]');
+  var chips = document.querySelectorAll('.ro-chip[data-topic]'), rows = document.querySelectorAll('.ro-post'),
+      empty = document.querySelector('[data-empty]'), more = document.querySelector('[data-show-all]'), all = false, topic = 'All';
+  function apply() {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var on = (topic === 'All' || r.dataset.topic === topic) && (topic !== 'All' || all || !r.hasAttribute('data-more'));
+      r.hidden = !on; if (on) shown++;
+    });
+    empty.hidden = shown > 0;
+    more.parentNode.hidden = all || topic !== 'All';
+  }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      var t = c.dataset.topic, shown = 0;
+      topic = c.dataset.topic;
       chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-      rows.forEach(function (r) { var on = t === 'All' || r.dataset.topic === t; r.hidden = !on; if (on) shown++; });
-      empty.hidden = shown > 0;
+      apply();
     });
   });
+  more.addEventListener('click', function () { all = true; apply(); });
 })();
-</script>'''
+</script>"""
     css = '.ro-chip{background:transparent;color:var(--water-900);border-color:var(--water-300)}.ro-chip[aria-pressed="true"]{background:var(--water-900);color:#faf8f5;border-color:var(--water-900)}'
     return body, js, css
 
@@ -304,10 +339,78 @@ def home(body, script):
                       r'\1 class="ro-flower" style="flex: 0 0 auto; width: 344px; height: 344px; object-fit: contain;"', body)
     if not (n and k):
         raise SystemExit("home: approach flower markup changed; update tools/build.py")
+    # "From the library": the three newest posts
+    m = re.search(r'(<section id="journal".*?<div class="ro-reveal"[^>]*>)(.*?)(\s*</div>\s*</section>)', body, re.S)
+    tpl = re.search(r'<a class="ro-hrow" href="Journal.dc.html".*?</a>', m[2], re.S)
+    if not tpl:
+        raise SystemExit("home: library cards markup changed; update tools/build.py")
+    cards = []
+    for p in POSTS[:3]:
+        c = tpl[0].replace('href="Journal.dc.html"', f'href="/library/{p["slug"]}"')
+        c = re.sub(r'(<span[^>]*>)[^<]*(</span>)', lambda x, it=iter([fmt_date(p["date"]), html.escape(p["title"])]): x[1] + next(it) + x[2], c, count=2)
+        cards.append(c)
+    body = body[:m.start(2)] + "\n        " + "\n        ".join(cards) + body[m.end(2):]
     css = '@media (max-width: 1100px){.ro-flower{display:none}}'
     return body, '', css
 
 SPECIFIC = {"Offerings.dc.html": offerings, "About.dc.html": about, "Journal.dc.html": library, "Home-D-Tidewater.dc.html": home}
+
+# ---------------------------------------------------------------- library posts
+POST_CSS = """
+.ro-bar{background:rgba(250,248,245,.92);color:#142e37}
+.ro-post-head{max-width:760px;margin:0 auto;padding:200px 24px 56px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.ro-post-head h1{margin:0;font-family:var(--font-serif);font-size:clamp(2.5rem,5vw,4rem);line-height:1.08;font-weight:300;letter-spacing:-0.02em;color:var(--text-primary);text-wrap:balance}
+.ro-eyebrow{margin:0;font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--water-700)}
+.ro-back{align-self:flex-start;font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--water-700);text-decoration:none}
+.ro-back:hover{text-decoration:underline}
+.ro-prose{max-width:760px;margin:0 auto;padding:0 24px 120px;box-sizing:border-box;font:var(--text-body);color:var(--text-primary);overflow-wrap:anywhere}
+.ro-prose p{margin:0 0 1.15em}
+.ro-prose h2,.ro-prose h3,.ro-prose h4{margin:1.8em 0 .6em;font-family:var(--font-serif);font-weight:300;line-height:1.2;color:var(--text-primary)}
+.ro-prose h2{font-size:34px}.ro-prose h3{font-size:28px}.ro-prose h4{font-size:24px}
+.ro-prose ul,.ro-prose ol{margin:0 0 1.15em;padding-left:1.4em}
+.ro-prose li{margin:.35em 0}.ro-prose li p{margin:0}
+.ro-prose strong{font-weight:600}
+.ro-prose a{color:var(--water-700);text-decoration:underline;text-underline-offset:3px}
+.ro-prose blockquote{margin:1.5em 0;padding-left:20px;border-left:2px solid var(--iris-300)}
+.ro-related{max-width:1200px;margin:0 auto;padding:96px 24px 160px;border-top:1px solid var(--border-strong);display:flex;flex-direction:column;gap:40px;box-sizing:border-box}
+.ro-related h2{margin:0;font-family:var(--font-serif);font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.1;font-weight:300}
+.ro-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.ro-related-grid a{display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--border-strong);text-decoration:none;color:var(--text-primary)}
+.ro-related-grid a span:first-child{font-size:14px;line-height:20px;color:var(--text-muted)}
+.ro-related-grid a span:last-child{font:var(--text-body);font-size:19px}
+.ro-related-grid a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+"""
+
+def build_posts(lib_styles, lib_body):
+    top = lib_body[:lib_body.index('<main id="main">') + len('<main id="main">')]
+    bottom = lib_body[lib_body.index('</main>'):]
+    (OUT / "library").mkdir(exist_ok=True)
+    for p in POSTS:
+        related = [q for q in POSTS if q["topic"] == p["topic"] and q is not p][:3]
+        related += [q for q in POSTS if q is not p and q not in related][:3 - len(related)]
+        rel = "\n".join(f'      <a href="/library/{q["slug"]}"><span>{fmt_date(q["date"])} · {q["topic"]}</span><span>{html.escape(q["title"])}</span></a>' for q in related)
+        main = f"""
+  <article>
+    <header class="ro-post-head">
+      <a class="ro-back" href="/library">← Library</a>
+      <p class="ro-eyebrow">{fmt_date(p["date"])} · {p["topic"]}</p>
+      <h1>{html.escape(p["title"])}</h1>
+    </header>
+    <div class="ro-prose">
+{p["body"]}
+    </div>
+  </article>
+  <section class="ro-related" aria-labelledby="more-h">
+    <h2 id="more-h">More from the library</h2>
+    <div class="ro-related-grid">
+{rel}
+    </div>
+  </section>
+"""
+        page = head("library.html", f'{p["title"]} · Rooted&Open', p["excerpt"], f'/library/{p["slug"]}',
+                    lib_styles + "\n" + POST_CSS, og=FEATURED_IMG[0] if p is POSTS[0] else None, kind="article")
+        (OUT / "library" / f'{p["slug"]}.html').write_text(page + top + main + bottom + "\n" + MENU_JS + "\n</body>\n</html>\n")
+    print(f"wrote {len(POSTS)} library posts")
 
 # ---------------------------------------------------------------- build
 def build():
@@ -332,8 +435,14 @@ def build():
             raise SystemExit(f"{src_name}: unconverted template bits: {sorted(set(left))}")
         (OUT / out_name).write_text(head(out_name, title, desc, url, styles + "\n" + css) + body + "\n" + MENU_JS + "\n" + js + "\n</body>\n</html>\n")
         print("wrote", out_name)
-    for f in (Path(__file__).resolve().parent.parent / "static").iterdir():
+        if out_name == "library.html":
+            library_shell = (styles, body)
+    build_posts(*library_shell)
+    for f in (ROOT / "static").iterdir():
         shutil.copy(f, OUT / f.name)
+    urls = ["/", "/about", "/offerings", "/grief-ceremony", "/library"] + [f"/library/{p['slug']}" for p in POSTS]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     idx = (OUT / "index.html").read_text()
     top = idx[:idx.index('<main id="main">') + len('<main id="main">')]
     bottom = idx[idx.index('</main>'):]

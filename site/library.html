@@ -77,6 +77,8 @@ a{color:#2b5663}a:hover{color:#142e37}
 .ro-skip:focus{top:16px;color:#faf8f5}
 img{max-width:100%}
 [hidden]{display:none!important}
+/* the scroll-driven header tint is off for reduced motion, so keep the bar readable */
+@media (prefers-reduced-motion: reduce){.ro-bar{background:rgba(250,248,245,.95)!important;color:#142e37!important}}
 /* canvas sections set 0 side padding at 1200px; give them a gutter on smaller screens */
 @media (max-width: 1260px){main section#work,main [style*="padding-left: 0px"],main [style*="padding-right: 0px"]{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}main section,main section > div{box-sizing:border-box}}
 /* mobile menu */
@@ -126,14 +128,15 @@ img{max-width:100%}
   </section>
 
   <section style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 0;">
-    <article class="ro-hcard ro-reveal" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px 64px; color: var(--water-900); text-decoration: none;">
-      <span class="ro-imgwrap" style="flex: 0 1 440px; min-width: 0; min-height: 260px; position: relative; border-radius: 28px;"><img loading="lazy" decoding="async" src="/images/7e02425ed609df5ef5bb2d3098b2d326.webp" alt="A small pewter mermaid resting on an amethyst cluster" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%;"></span>
+    <a class="ro-hcard ro-reveal" href="/library/relational-transparent-communication" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px 64px; color: var(--water-900); text-decoration: none;">
+      <span class="ro-imgwrap" style="flex: 0 1 440px; min-width: 0; min-height: 260px; position: relative; border-radius: 28px;"><img loading="lazy" decoding="async" src="/images/c28950775323235a83f9b813dd50bf4b.webp" alt="Two people at a white table, one holding a mug in both hands" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"></span>
       <span style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
-        <span style="font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--water-700);">Latest · June 11, 2026 · Spirit</span>
-        <span style="font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">My child says they see spirits</span>
-        <span style="font: var(--text-body); color: var(--water-700);">How parents can respond with curiosity, grounding, and support.</span>
+        <span style="font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--water-700);">Latest · November 7, 2026 · Relationships</span>
+        <span style="font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Relational Transparent Communication: The Art of Being Known</span>
+        <span style="font: var(--text-body); color: var(--water-700);">How moving beyond communication techniques and into emotional transparency can help couples cultivate deeper intimacy, trust, and connection.</span>
+        <span style="padding-top: 4px;"><span class="ro-btn ro-btn-quiet">Read the post</span></span>
       </span>
-    </article>
+    </a>
   </section>
 
   <section id="posts" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 144px; display: flex; flex-direction: column; gap: 40px;">
@@ -142,27 +145,200 @@ img{max-width:100%}
       <div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; gap: 10px;">
         <button class="ro-chip" type="button" aria-pressed="true" data-topic="All" style="min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid; font-family: var(--font-display); font-size: 14px; font-weight: 600;">All</button>
 <button class="ro-chip" type="button" aria-pressed="false" data-topic="Body" style="min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid; font-family: var(--font-display); font-size: 14px; font-weight: 600;">Body</button>
+<button class="ro-chip" type="button" aria-pressed="false" data-topic="Circles" style="min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid; font-family: var(--font-display); font-size: 14px; font-weight: 600;">Circles</button>
+<button class="ro-chip" type="button" aria-pressed="false" data-topic="Healing" style="min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid; font-family: var(--font-display); font-size: 14px; font-weight: 600;">Healing</button>
+<button class="ro-chip" type="button" aria-pressed="false" data-topic="Relationships" style="min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid; font-family: var(--font-display); font-size: 14px; font-weight: 600;">Relationships</button>
 <button class="ro-chip" type="button" aria-pressed="false" data-topic="Spirit" style="min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid; font-family: var(--font-display); font-size: 14px; font-weight: 600;">Spirit</button>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; border-top: 1px solid var(--water-300);">
-      <article class="ro-in" data-topic="Spirit" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
-          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">June 11, 2026</span>
-          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">My child says they see spirits: how parents can respond with curiosity, grounding, and support</span>
+      <a class="ro-hrow ro-in ro-post" href="/library/when-violence-comes-close-to-home" data-topic="Healing" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 27, 2026</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">When Violence Comes Close to Home</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/my-child-says-they-see-spirits" data-topic="Spirit" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">June 12, 2026</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">My Child Says They See Spirits: How Parents Can Respond with Curiosity, Grounding, and Support</span>
           <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Spirit</span>
-        </article>
-<article class="ro-in" data-topic="Body" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/carrp" data-topic="Relationships" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">May 27, 2026</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">CARRP</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Relationships</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/tre-trauma-release-exercises" data-topic="Body" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
           <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">January 27, 2026</span>
           <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">TRE (trauma release exercises)</span>
           <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Body</span>
-        </article>
-<article class="ro-in" data-topic="Body" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/the-shadow" data-topic="Healing" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">January 27, 2026</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">The Shadow</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/embodiment-reconnecting-mind-body-and-presence" data-topic="Body" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
           <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">January 23, 2026</span>
-          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Embodiment: reconnecting mind, body, and presence</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Embodiment: Reconnecting Mind, Body, and Presence</span>
           <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Body</span>
-        </article>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/sauna-for-the-nervous-system" data-topic="Body" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">January 15, 2026</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">The Benefits of Sauna for the Nervous System: A Middle-Aged Woman’s Weekly Ritual for Regulation</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Body</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/the-power-of-thresholds" data-topic="Healing" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">December 28, 2025</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">The Power of Thresholds</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/essene-mirrors" data-topic="Relationships" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 20, 2025</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Essene Mirrors</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Relationships</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/tarot" data-topic="Spirit" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 19, 2025</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Tarot</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Spirit</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/psychic-attacks" data-topic="Spirit" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 17, 2025</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Psychic Attacks</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Spirit</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/healthy-relationship-with-substances" data-topic="Healing" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">July 30, 2025</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Cultivating a Healthy Relationship with Substances During the Summer Season</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/feeling-alone-in-summer" data-topic="Healing" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">June 18, 2025</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">How to Navigate Feeling Alone During the Summer</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/dear-young-woman" data-topic="Body" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">November 27, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Dear young woman</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Body</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/i-have-a-story-to-tell" data-topic="Circles" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 25, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">I Have A Story To Tell</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/the-saboteur-archetype" data-topic="Spirit" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 23, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">The Saboteur Archetype</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Spirit</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/etheric-cords" data-topic="Spirit" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">August 5, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Etheric Cords</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Spirit</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/this-is-me" data-topic="Healing" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">July 17, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">This is me</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/boundaries" data-topic="Relationships" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">July 9, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Boundaries</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Relationships</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/sacred-mothers-among-us" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">July 3, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Sacred Mothers: Among Us</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/finding-my-purpose" data-topic="Healing" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">May 26, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Finding my purpose</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/gift-yourself-a-retreat" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">March 7, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Gift yourself a retreat!</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/full-moon-fire-ceremony" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">February 27, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Full Moon Fire Ceremony</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/conscious-father-retreat" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">February 17, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Conscious Father Retreat</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/helping-kids-who-see-spirits" data-topic="Spirit" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">January 15, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Helping kids who see spirits</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Spirit</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/shes-a" data-topic="Relationships" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">January 5, 2018</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">She&#x27;s a ........</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Relationships</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/new-year-ceremony-for-families" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">December 28, 2017</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">New Year Ceremony for Families</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/silence" data-topic="Healing" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">December 28, 2017</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Silence</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/trauma-what-is-that" data-topic="Healing" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">October 8, 2017</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Trauma? What is that?</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/stories-within-julie-logreco" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">May 23, 2017</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Stories Within: Julie LoGreco</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/stories-within-heather-smith-kinnard" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">May 9, 2017</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Stories Within: Heather Smith Kinnard</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/retreat-believer" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">May 4, 2017</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Retreat Believer</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/circles-are-important-for-moms" data-topic="Circles" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">December 6, 2016</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Circles are important for Moms</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Circles</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/deep-listening" data-topic="Relationships" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">September 8, 2016</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Deep Listening</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Relationships</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/attachment-and-adult-relationships" data-topic="Relationships" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">August 10, 2016</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Attachment and Adult Relationships</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Relationships</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/exercises-to-rewire-the-brain" data-topic="Body" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">August 3, 2016</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Simple Exercises to Rewire the Brain and Change Your Life</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Body</span>
+        </a>
+<a class="ro-hrow ro-in ro-post" href="/library/adverse-childhood-experiences" data-topic="Healing" data-more hidden style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 30px 8px; border-bottom: 1px solid var(--water-300); color: inherit; text-decoration: none;">
+          <span style="flex: 0 0 180px; font-family: var(--font-display); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--water-700);">July 23, 2016</span>
+          <span style="flex: 1 1 420px; min-width: 0; font-family: var(--font-serif); font-size: 28px; line-height: 36px; font-weight: 300;">Adverse Childhood Experiences</span>
+          <span style="flex: 0 0 auto; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Healing</span>
+        </a>
       <p data-empty hidden style="margin: 0; padding: 40px 8px; font: var(--text-body); color: var(--text-secondary);">Nothing here yet. Try another topic.</p>
-      
+    <div style="padding-top: 8px;"><button class="ro-btn ro-btn-quiet" type="button" data-show-all>Show all 37 posts</button></div>
     </div>
   </section>
 
@@ -208,15 +384,25 @@ img{max-width:100%}
 </script>
 <script>
 (function () {
-  var chips = document.querySelectorAll('[data-topic].ro-chip'), rows = document.querySelectorAll('article[data-topic]'), empty = document.querySelector('[data-empty]');
+  var chips = document.querySelectorAll('.ro-chip[data-topic]'), rows = document.querySelectorAll('.ro-post'),
+      empty = document.querySelector('[data-empty]'), more = document.querySelector('[data-show-all]'), all = false, topic = 'All';
+  function apply() {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var on = (topic === 'All' || r.dataset.topic === topic) && (topic !== 'All' || all || !r.hasAttribute('data-more'));
+      r.hidden = !on; if (on) shown++;
+    });
+    empty.hidden = shown > 0;
+    more.parentNode.hidden = all || topic !== 'All';
+  }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      var t = c.dataset.topic, shown = 0;
+      topic = c.dataset.topic;
       chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-      rows.forEach(function (r) { var on = t === 'All' || r.dataset.topic === t; r.hidden = !on; if (on) shown++; });
-      empty.hidden = shown > 0;
+      apply();
     });
   });
+  more.addEventListener('click', function () { all = true; apply(); });
 })();
 </script>
 </body>

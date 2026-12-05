@@ -4,31 +4,321 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/our-story", "destination": "/about", "permanent": true },
-    { "source": "/press", "destination": "/about", "permanent": true },
-    { "source": "/testimonials", "destination": "/about", "permanent": true },
-    { "source": "/gallery", "destination": "/about", "permanent": true },
-    { "source": "/counseling", "destination": "/offerings#counseling", "permanent": true },
-    { "source": "/couples-counseling", "destination": "/offerings#counseling", "permanent": true },
-    { "source": "/sex-therapy", "destination": "/offerings#counseling", "permanent": true },
-    { "source": "/remote-sessions", "destination": "/offerings", "permanent": true },
-    { "source": "/intuitive-energy-medcine", "destination": "/offerings#intuitive", "permanent": true },
-    { "source": "/intuitive-energy-medicine", "destination": "/offerings#intuitive", "permanent": true },
-    { "source": "/psychic-reading", "destination": "/offerings#intuitive", "permanent": true },
-    { "source": "/human-design-astrology-chart-reading", "destination": "/offerings#intuitive", "permanent": true },
-    { "source": "/new-events", "destination": "/offerings#circles", "permanent": true },
-    { "source": "/community-grief-ceremony", "destination": "/grief-ceremony", "permanent": true },
-    { "source": "/community-grief-ceremony/:path*", "destination": "/grief-ceremony", "permanent": true },
-    { "source": "/retreats", "destination": "/offerings#circles", "permanent": true },
-    { "source": "/awaken", "destination": "/offerings#circles", "permanent": true },
-    { "source": "/smr", "destination": "/offerings#circles", "permanent": true },
-    { "source": "/blog", "destination": "/library", "permanent": true },
-    { "source": "/blog/:path*", "destination": "/library", "permanent": true },
-    { "source": "/journal", "destination": "/library", "permanent": true },
-    { "source": "/connect", "destination": "/#contact", "permanent": true },
-    { "source": "/contact", "destination": "/#contact", "permanent": true }
+    {
+      "source": "/our-story",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/press",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/counseling",
+      "destination": "/offerings#counseling",
+      "permanent": true
+    },
+    {
+      "source": "/couples-counseling",
+      "destination": "/offerings#counseling",
+      "permanent": true
+    },
+    {
+      "source": "/sex-therapy",
+      "destination": "/offerings#counseling",
+      "permanent": true
+    },
+    {
+      "source": "/remote-sessions",
+      "destination": "/offerings",
+      "permanent": true
+    },
+    {
+      "source": "/intuitive-energy-medcine",
+      "destination": "/offerings#intuitive",
+      "permanent": true
+    },
+    {
+      "source": "/intuitive-energy-medicine",
+      "destination": "/offerings#intuitive",
+      "permanent": true
+    },
+    {
+      "source": "/psychic-reading",
+      "destination": "/offerings#intuitive",
+      "permanent": true
+    },
+    {
+      "source": "/human-design-astrology-chart-reading",
+      "destination": "/offerings#intuitive",
+      "permanent": true
+    },
+    {
+      "source": "/new-events",
+      "destination": "/offerings#circles",
+      "permanent": true
+    },
+    {
+      "source": "/community-grief-ceremony",
+      "destination": "/grief-ceremony",
+      "permanent": true
+    },
+    {
+      "source": "/community-grief-ceremony/:path*",
+      "destination": "/grief-ceremony",
+      "permanent": true
+    },
+    {
+      "source": "/retreats",
+      "destination": "/offerings#circles",
+      "permanent": true
+    },
+    {
+      "source": "/awaken",
+      "destination": "/offerings#circles",
+      "permanent": true
+    },
+    {
+      "source": "/smr",
+      "destination": "/offerings#circles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/11/6/relational-transparent-communication-the-art-of-being-known",
+      "destination": "/library/relational-transparent-communication",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/10/27/when-violence-comes-close-to-home",
+      "destination": "/library/when-violence-comes-close-to-home",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/6/11/my-child-says-they-see-spirits-how-parents-can-respond-with-curiosity-grounding-and-support",
+      "destination": "/library/my-child-says-they-see-spirits",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/5/27/carrp",
+      "destination": "/library/carrp",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/1/27/tre-trauma-release-exercises",
+      "destination": "/library/tre-trauma-release-exercises",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/10/20/the-shadow",
+      "destination": "/library/the-shadow",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/1/23/embodiment-reconnecting-mind-body-and-presence",
+      "destination": "/library/embodiment-reconnecting-mind-body-and-presence",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026/1/15/the-benefits-of-sauna-for-the-nervous-system-a-middle-aged-womans-weekly-ritual-for-regulation",
+      "destination": "/library/sauna-for-the-nervous-system",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2025/12/27/the-power-of-thresholds",
+      "destination": "/library/the-power-of-thresholds",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/12/24/essene-mirrors",
+      "destination": "/library/essene-mirrors",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2025/10/19/tarot",
+      "destination": "/library/tarot",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/3/30/psychic-attacks",
+      "destination": "/library/psychic-attacks",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2025/7/30/cultivating-a-healthy-relationship-with-substances-during-the-summer-season",
+      "destination": "/library/healthy-relationship-with-substances",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2025/6/18/how-to-navigate-feeling-alone-during-the-summer",
+      "destination": "/library/feeling-alone-in-summer",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/9/26/dear",
+      "destination": "/library/dear-young-woman",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/10/25/i-have-a-story-to-tell",
+      "destination": "/library/i-have-a-story-to-tell",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/10/18/the-sabotuer",
+      "destination": "/library/the-saboteur-archetype",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/12/30/cutting-cords",
+      "destination": "/library/etheric-cords",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/6/29/introduction",
+      "destination": "/library/this-is-me",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/5/24/boundaries",
+      "destination": "/library/boundaries",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/7/2/sacred-mothers-among-us",
+      "destination": "/library/sacred-mothers-among-us",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/3/13/as-i-step-out",
+      "destination": "/library/finding-my-purpose",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/2/6/smr",
+      "destination": "/library/gift-yourself-a-retreat",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/12/29/burning-bowl-ceremony",
+      "destination": "/library/full-moon-fire-ceremony",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2018/1/21/lvrwnihxl33k1otmq0nawgxf0wiu9p",
+      "destination": "/library/conscious-father-retreat",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/12/28/monster-be-gone",
+      "destination": "/library/helping-kids-who-see-spirits",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/12/22/yolvsovad5rn53tfevfkbv5oigcxks",
+      "destination": "/library/shes-a",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/12/28/new-year-ceremony-for-families",
+      "destination": "/library/new-year-ceremony-for-families",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/10/7/zu7tzpzvfcp0cuqehlyt7xd6hrghae",
+      "destination": "/library/silence",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/10/7/trauma-what-is-that",
+      "destination": "/library/trauma-what-is-that",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/5/11/stories-within-julie-legreco",
+      "destination": "/library/stories-within-julie-logreco",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2017/5/4/stories-within-heather-smith-kinnard",
+      "destination": "/library/stories-within-heather-smith-kinnard",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2016/12/3/retreat-believer",
+      "destination": "/library/retreat-believer",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2016/9/17/why-circles-are-important-for-moms",
+      "destination": "/library/circles-are-important-for-moms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2016/8/24/deep-listening",
+      "destination": "/library/deep-listening",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2016/8/10/attachment-and-adult-relationships",
+      "destination": "/library/attachment-and-adult-relationships",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2016/7/28/powerful-exercises-to-rewire-the-brain-and-change-your-life",
+      "destination": "/library/exercises-to-rewire-the-brain",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2016/7/22/adverse-childhood-experiences",
+      "destination": "/library/adverse-childhood-experiences",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/library",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/library",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/library",
+      "permanent": true
+    },
+    {
+      "source": "/connect",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/(images|assets)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/(images|assets)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }

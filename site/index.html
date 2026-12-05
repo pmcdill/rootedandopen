@@ -100,6 +100,8 @@ a{color:#2b5663}a:hover{color:#142e37}
 .ro-skip:focus{top:16px;color:#faf8f5}
 img{max-width:100%}
 [hidden]{display:none!important}
+/* the scroll-driven header tint is off for reduced motion, so keep the bar readable */
+@media (prefers-reduced-motion: reduce){.ro-bar{background:rgba(250,248,245,.95)!important;color:#142e37!important}}
 /* canvas sections set 0 side padding at 1200px; give them a gutter on smaller screens */
 @media (max-width: 1260px){main section#work,main [style*="padding-left: 0px"],main [style*="padding-right: 0px"]{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}main section,main section > div{box-sizing:border-box}}
 /* mobile menu */
@@ -261,17 +263,17 @@ img{max-width:100%}
       <a href="/library" style="font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">Visit the library →</a>
     </div>
     <div class="ro-reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; width: 100%">
-        <a class="ro-hrow" href="/library" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
-          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">June 11, 2026</span>
-          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">My child says they see spirits: how parents can respond with curiosity, grounding, and support</span>
+        <a class="ro-hrow" href="/library/relational-transparent-communication" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
+          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">November 7, 2026</span>
+          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">Relational Transparent Communication: The Art of Being Known</span>
         </a>
-        <a class="ro-hrow" href="/library" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
-          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">January 27, 2026</span>
-          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">TRE (trauma release exercises)</span>
+        <a class="ro-hrow" href="/library/when-violence-comes-close-to-home" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
+          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">October 27, 2026</span>
+          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">When Violence Comes Close to Home</span>
         </a>
-        <a class="ro-hrow" href="/library" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
-          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">January 23, 2026</span>
-          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">Embodiment: reconnecting mind, body, and presence</span>
+        <a class="ro-hrow" href="/library/my-child-says-they-see-spirits" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
+          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">June 12, 2026</span>
+          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">My Child Says They See Spirits: How Parents Can Respond with Curiosity, Grounding, and Support</span>
         </a>
       </div>
   </section>
