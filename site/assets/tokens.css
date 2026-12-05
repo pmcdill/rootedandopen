@@ -1,0 +1,64 @@
+/* Rooted&Open — generated from tokens.json */
+@font-face { font-family: "Sen"; src: url("/assets/fonts/Sen-VariableFont_wght.ttf") format("truetype"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Proza Libre"; src: url("/assets/fonts/ProzaLibre-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Proza Libre"; src: url("/assets/fonts/ProzaLibre-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Proza Libre"; src: url("/assets/fonts/ProzaLibre-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Proza Libre"; src: url("/assets/fonts/ProzaLibre-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root, [data-theme="light"] {
+  --iris-50: #f5f0fa; --iris-100: #e8ddef; --iris-300: #a788c9; --iris-500: #70459c; --iris-700: #4a2575; --iris-900: #3b1d5e; --iris-950: #200f33; --iris-975: #170a25;
+  --lotus-100: #fceedd; --lotus-300: #f2bac2; --lotus-500: #e27d92; --lotus-700: #ab3f58; --lotus-900: #6b1d30;
+  --forest-100: #edf3ee; --forest-300: #9cbda7; --forest-500: #4f7d61; --forest-700: #2b4f3a; --forest-900: #162c20;
+  --water-100: #eef6f8; --water-300: #9ec5cf; --water-500: #4d8999; --water-700: #2b5663; --water-900: #142e37;
+  --linen-50: #faf8f5;
+  --surface-canvas: var(--iris-50);
+  --surface-card: var(--linen-50);
+  --surface-card-subtle: var(--lotus-100);
+  --text-primary: var(--iris-975);
+  --text-secondary: var(--iris-900);
+  --text-muted: var(--iris-500);
+  --text-inverse: var(--iris-50);
+  --interactive-primary: var(--iris-500);
+  --interactive-secondary: var(--lotus-300);
+  --on-interactive-secondary: var(--iris-950);
+  --border-subtle: var(--iris-100);
+  --border-strong: var(--iris-500);
+  --shadow-card: 0 1px 2px #200f330f, 0 8px 24px -8px #200f331f;
+  --focus-ring: 0 0 0 2px #f5f0fa, 0 0 0 4px #70459c;
+}
+[data-theme="dark"] {
+  --surface-canvas: var(--iris-950);
+  --surface-card: var(--iris-900);
+  --surface-card-subtle: var(--iris-700);
+  --text-primary: var(--iris-50);
+  --text-secondary: var(--iris-100);
+  --text-muted: var(--iris-300);
+  --text-inverse: var(--iris-950);
+  --interactive-primary: var(--iris-300);
+  --interactive-secondary: var(--lotus-300);
+  --on-interactive-secondary: var(--iris-950);
+  --border-subtle: var(--iris-700);
+  --border-strong: var(--iris-300);
+  --shadow-card: 0 8px 24px -8px #000000b3;
+  --focus-ring: 0 0 0 2px #200f33, 0 0 0 4px #a788c9;
+}
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-full: 9999px;
+  --font-serif: Newsreader, Georgia, "Times New Roman", serif;
+  --font-display: Sen, "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  --font-text: "Proza Libre", "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  --text-body-lg: 400 19px/30px var(--font-text);
+  --text-body: 400 16px/26px var(--font-text);
+  --text-caption: 400 13px/20px var(--font-text);
+}
+.display { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -0.02em; }
+.heading-1 { font-family: var(--font-display); font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.01em; }
+.heading-2 { font-family: var(--font-display); font-size: 26px; line-height: 34px; font-weight: 600; }
+.heading-3 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; }
+.eyebrow { font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; }
+.label { font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 600; }
+.body-lg { font-family: var(--font-text); font-size: 19px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-text); font-size: 16px; line-height: 26px; font-weight: 400; }
+.quote { font-family: var(--font-text); font-size: 24px; line-height: 34px; font-weight: 400; font-style: italic; }
+.caption { font-family: var(--font-text); font-size: 13px; line-height: 20px; font-weight: 400; }

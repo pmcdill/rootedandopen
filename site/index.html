@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooted&amp;Open · Counseling, intuitive healing and ceremony in Bend, Oregon</title>
+<meta name="description" content="Shanti O&#x27;Connor, MS, NCC offers trauma-informed counseling, intuitive healing and community ceremony for individuals, couples and groups in Bend, Oregon and online.">
+<link rel="canonical" href="https://rootedandopen.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rooted&amp;Open">
+<meta property="og:title" content="Rooted&amp;Open · Counseling, intuitive healing and ceremony in Bend, Oregon">
+<meta property="og:description" content="Shanti O&#x27;Connor, MS, NCC offers trauma-informed counseling, intuitive healing and community ceremony for individuals, couples and groups in Bend, Oregon and online.">
+<meta property="og:url" content="https://rootedandopen.com/">
+<meta property="og:image" content="https://rootedandopen.com/images/39b75abd46e8b7ecf96478112eb14f28.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142e37">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap">
+<link rel="preload" href="/assets/fonts/ProzaLibre-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/components.css">
+<style>
+body{margin:0;background:#faf8f5}
+a{color:#2b5663}a:hover{color:#142e37}
+@keyframes ro-up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes ro-fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ro-atom{0%{opacity:0;filter:blur(12px);transform:translate(var(--x),var(--y)) scale(.15) rotate(var(--r))}55%{opacity:1;filter:blur(3px)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes ro-mote{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4)}35%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.3)}}
+@keyframes ro-drift{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes ro-reveal{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes ro-draw{to{stroke-dashoffset:0}}
+.ro-line{display:block;overflow:hidden;padding:.16em .12em .2em;margin:-.16em -.12em -.2em}
+.ro-clip{display:inline-block;overflow:hidden;padding:.16em .12em .2em;margin:-.16em -.12em -.2em;vertical-align:bottom}
+.ro-line-in{display:inline-block;animation:ro-up 1.15s cubic-bezier(.19,1,.22,1) both}
+.ro-word{display:inline-block;white-space:nowrap}
+.ro-atom{display:inline-block;animation:ro-atom 1.4s cubic-bezier(.2,.8,.2,1) both}
+.ro-motes{position:relative;display:inline-block}
+.ro-mote{position:absolute;border-radius:9999px;background:#e8ddef;box-shadow:0 0 12px 2px rgba(232,221,239,.75);opacity:0;animation:ro-mote 1.6s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.ro-fade{animation:ro-fade 1s cubic-bezier(.2,.7,.2,1) both}
+.ro-drift{animation:ro-drift 3s cubic-bezier(.2,.7,.2,1) both}
+.ro-nav .ro-link{position:relative}
+.ro-nav .ro-link::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.ro-nav .ro-link:hover::after,.ro-nav .ro-link[aria-current="page"]::after{transform:scaleX(1)}
+.ro-imgwrap{display:block;overflow:hidden}
+.ro-imgwrap img{display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ro-hcard:hover .ro-imgwrap img{transform:scale(1.05)}
+.ro-hrow{transition:transform .35s ease}
+.ro-hrow:hover{transform:translateX(8px)}
+@property --orn-on{syntax:"<integer>";inherits:true;initial-value:1}
+@keyframes ro-orn-on{from{--orn-on:0}to{--orn-on:1}}
+@keyframes ro-bloom-c{from{transform:scale(.72,.9)}to{transform:none}}
+@keyframes ro-bloom-l{from{transform:rotate(42deg) scale(.88)}to{transform:none}}
+@keyframes ro-bloom-r{from{transform:rotate(-42deg) scale(.88)}to{transform:none}}
+@supports (animation-timeline: view()){
+.ro-orn{animation:ro-orn-on linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.ro-orn .ro-petal{transform-box:view-box;transform-origin:140px 21px}
+.ro-orn .ro-petal-c{transform:scale(.72,.9)}
+.ro-orn .ro-petal-l{transform:rotate(42deg) scale(.88)}
+.ro-orn .ro-petal-r{transform:rotate(-42deg) scale(.88)}
+@container style(--orn-on: 1){
+.ro-orn .ro-petal-c{animation:ro-bloom-c 1.6s cubic-bezier(.3,1.3,.5,1) .1s both}
+.ro-orn .ro-petal-l{animation:ro-bloom-l 1.8s cubic-bezier(.3,1.3,.5,1) .25s both}
+.ro-orn .ro-petal-r{animation:ro-bloom-r 1.8s cubic-bezier(.3,1.3,.5,1) .25s both}
+}
+}
+@media (prefers-reduced-motion: reduce){.ro-orn .ro-petal{transform:none}}
+@supports (animation-timeline: view()){
+.ro-reveal{animation:ro-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@property --hdr-min{syntax:"<integer>";inherits:true;initial-value:0}
+@keyframes ro-hdr-min{from{--hdr-min:0}to{--hdr-min:1}}
+.ro-hdr{position:sticky;top:0;z-index:30;height:0}
+.ro-bar{display:flex;justify-content:center;color:#f6f2f9;background:rgba(250,248,245,0);box-shadow:0 1px 0 rgba(20,46,55,0);transition:background-color .5s ease,color .5s ease,box-shadow .5s ease,-webkit-backdrop-filter .5s ease,backdrop-filter .5s ease}
+.ro-bar-in{width:100%;max-width:1360px;box-sizing:border-box;padding:28px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;transition:padding .5s cubic-bezier(.2,.7,.2,1)}
+.ro-logo{font-family:var(--font-serif);font-size:28px;line-height:32px;font-weight:400;color:inherit;text-decoration:none;transition:font-size .5s cubic-bezier(.2,.7,.2,1)}
+.ro-logo:hover{color:inherit}
+.ro-nav .ro-link{color:inherit;text-decoration:none}
+.ro-nav .ro-link:hover{color:inherit;opacity:.75}
+.ro-hdr .ro-btn{min-height:34px;padding:0 16px;font-size:13px;line-height:16px;transition:min-height .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),font-size .5s cubic-bezier(.2,.7,.2,1),background-color .15s ease}
+@supports (animation-timeline: scroll()){
+.ro-hdr{animation:ro-hdr-min linear both;animation-timeline:scroll(root);animation-range:0px 80px}
+@container style(--hdr-min: 1){
+.ro-bar{background:rgba(250,248,245,.82);color:#142e37;box-shadow:0 1px 0 rgba(20,46,55,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ro-bar-in{padding:12px 24px}
+.ro-logo{font-size:22px}
+.ro-hdr .ro-btn{min-height:28px;padding:0 12px;font-size:12px}
+}
+}
+@supports not (animation-timeline: scroll()){
+.ro-bar{background:rgba(20,46,55,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ro-bar-in{padding:14px 24px}
+}
+.ro-btn-ext{gap:8px}
+.ro-btn-primary:hover,.ro-btn-primary:focus-visible{color:var(--text-inverse)}
+@media (max-width: 1100px){.ro-flower{display:none}}
+.ro-skip{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:9999px;background:#142e37;color:#faf8f5;font-family:var(--font-display);font-size:14px;font-weight:600;text-decoration:none}
+.ro-skip:focus{top:16px;color:#faf8f5}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* canvas sections set 0 side padding at 1200px; give them a gutter on smaller screens */
+@media (max-width: 1260px){main section#work,main [style*="padding-left: 0px"],main [style*="padding-right: 0px"]{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}main section,main section > div{box-sizing:border-box}}
+/* mobile menu */
+.ro-menu-btn{display:none;align-items:center;gap:8px;min-height:40px;padding:0 4px;border:0;background:transparent;color:inherit;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ro-menu-btn svg{display:block}
+.ro-menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width: 860px){
+.ro-menu-btn{display:inline-flex}
+.ro-bar-in{flex-wrap:wrap}
+.ro-hdr .ro-nav{display:none!important;flex-basis:100%;flex-direction:column;align-items:flex-start!important;gap:20px!important;padding:16px 0 24px}
+.ro-hdr.is-open .ro-bar{background:rgba(20,46,55,.97);color:#f6f2f9}
+.ro-hdr.is-open .ro-nav{display:flex!important}
+}
+</style>
+</head>
+<body>
+<a class="ro-skip" href="#main">Skip to content</a>
+<div style="background: var(--linen-50); color: var(--text-primary); font-family: var(--font-text); ">
+  <header class="ro-hdr">
+    <div class="ro-bar">
+      <div class="ro-bar-in">
+      <a class="ro-logo" href="/">Rooted&amp;Open</a>
+      <button class="ro-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg></button>
+      <nav id="site-nav" class="ro-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">
+        <a class="ro-link" href="/about">About</a>
+        <a class="ro-link" href="/offerings">Offerings</a>
+        <a class="ro-link" href="/library">Library</a>
+        <a class="ro-link" href="https://rtc-rooted-and-open.familiarolm3.chatgpt.site/" target="_blank" rel="noopener" aria-label="RTC Method (opens the course site in a new tab)" style="display: inline-flex; align-items: center; gap: 6px;">RTC Method<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+        <a class="ro-btn ro-btn-secondary" href="mailto:rootedandopen@gmail.com?subject=Session%20request">Request a session</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+<main id="main">
+
+
+  <section id="top" data-theme="dark" style="position: relative; min-height: 820px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; color: var(--iris-50); padding-top: 120px; box-sizing: border-box;">
+    <img class="ro-drift" src="/images/39b75abd46e8b7ecf96478112eb14f28.webp" alt="Two purple hepatica flowers rising from a dim forest floor" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;">
+    <div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20, 46, 55, 0.6);"></div>
+    <div style="position: relative; width: 100%; max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 0 24px 88px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; ">
+      <h1 style="margin: 0; flex: 1 1 640px; min-width: 0; font-family: var(--font-serif); font-size: clamp(3.5rem, 8.5vw, 7.5rem); line-height: 0.92; font-weight: 300; letter-spacing: -0.03em;" aria-label="Root into the body, open the spirit to heal."><span aria-hidden="true" class="ro-line"><span class="ro-line-in" style="animation-delay: 0.2s;">Root into the body,</span></span><span aria-hidden="true" style="display: block;"><em class="ro-motes" style="font-style: italic;"><span class="ro-word"><span class="ro-atom" style="--x: -38px; --y: -52px; --r: -30deg; animation-delay: 0.7s;">o</span><span class="ro-atom" style="--x: 26px; --y: -64px; --r: 24deg; animation-delay: 0.78s;">p</span><span class="ro-atom" style="--x: -14px; --y: 58px; --r: -18deg; animation-delay: 0.74s;">e</span><span class="ro-atom" style="--x: 44px; --y: 40px; --r: 36deg; animation-delay: 0.84s;">n</span></span> <span class="ro-word"><span class="ro-atom" style="--x: -52px; --y: 30px; --r: 22deg; animation-delay: 0.9s;">t</span><span class="ro-atom" style="--x: 18px; --y: -48px; --r: -40deg; animation-delay: 0.82s;">h</span><span class="ro-atom" style="--x: 36px; --y: 62px; --r: 14deg; animation-delay: 0.95s;">e</span></span> <span class="ro-word"><span class="ro-atom" style="--x: -30px; --y: -60px; --r: -26deg; animation-delay: 0.88s;">s</span><span class="ro-atom" style="--x: 52px; --y: -34px; --r: 30deg; animation-delay: 1s;">p</span><span class="ro-atom" style="--x: -20px; --y: 54px; --r: -12deg; animation-delay: 0.92s;">i</span><span class="ro-atom" style="--x: 28px; --y: 70px; --r: 40deg; animation-delay: 1.02s;">r</span><span class="ro-atom" style="--x: -46px; --y: -20px; --r: 18deg; animation-delay: 1.08s;">i</span><span class="ro-atom" style="--x: 40px; --y: -58px; --r: -34deg; animation-delay: 0.98s;">t</span></span><span class="ro-mote" style="left: 4%; top: 30%; width: 6px; height: 6px; --x: -90px; --y: -70px; animation-delay: 0.55s;"></span><span class="ro-mote" style="left: 18%; top: 70%; width: 4px; height: 4px; --x: -40px; --y: 80px; animation-delay: 0.65s;"></span><span class="ro-mote" style="left: 30%; top: 15%; width: 8px; height: 8px; --x: 30px; --y: -90px; animation-delay: 0.6s;"></span><span class="ro-mote" style="left: 44%; top: 60%; width: 5px; height: 5px; --x: -70px; --y: 60px; animation-delay: 0.75s;"></span><span class="ro-mote" style="left: 55%; top: 25%; width: 6px; height: 6px; --x: 80px; --y: -50px; animation-delay: 0.7s;"></span><span class="ro-mote" style="left: 66%; top: 75%; width: 4px; height: 4px; --x: 60px; --y: 90px; animation-delay: 0.85s;"></span><span class="ro-mote" style="left: 78%; top: 20%; width: 7px; height: 7px; --x: 100px; --y: -60px; animation-delay: 0.8s;"></span><span class="ro-mote" style="left: 90%; top: 55%; width: 5px; height: 5px; --x: 120px; --y: 30px; animation-delay: 0.95s;"></span><span class="ro-mote" style="left: 96%; top: 10%; width: 4px; height: 4px; --x: 70px; --y: -100px; animation-delay: 1s;"></span></em> <span class="ro-clip"><span class="ro-line-in" style="animation-delay: 0.55s;">to heal.</span></span></span></h1>
+      <p class="ro-fade" style="animation-delay: 1.4s; margin: 0; flex: 0 1 320px; font: var(--text-body); color: var(--iris-100);">Counseling, intuitive healing and ceremonies. For individuals, couples, and groups.</p>
+    </div>
+  </section>
+
+  
+    <section id="about" class="ro-reveal" style="max-width: 1360px; margin: 0 auto; padding: 160px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 96px; border-radius: 1002px; width: 100%; max-width: 1200px; padding-right: 0px; padding-left: 0px">
+    <img loading="lazy" decoding="async" src="/images/fe505e4440a746c5080dd22179b04ff8.webp" alt="Shanti O'Connor smiling outdoors, forest behind her" style="position: relative; display: block; width: 393px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 9999px; background-color: var(--water-900); height: 393px">
+    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-top: 48px;">
+      <p style="margin: 0; font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--water-700);">Shanti O'Connor, MS, NCC</p>
+      <h2 style="margin: 0; font-family: var(--font-serif); font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1; font-weight: 300; letter-spacing: -0.02em;">A grief tender, therapist, and intuitive healer.</h2>
+      <p style="margin: 0; font: var(--text-body); color: var(--text-secondary);">For nearly two decades I've guided people through healing that blends psychotherapy, intuitive insight and spiritual wisdom. I studied grief ritual and community healing with Sobonfu Somé.</p>
+      <div><a class="ro-btn ro-btn-quiet" href="/about">Read my story</a></div>
+    </div>
+  </section><div style="max-width: 1360px; margin: 0 auto; padding: 160px 24px; display: flex; flex-wrap: wrap; gap: 40px 96px; padding-right: 0px; width: 100%; max-width: 1200px; position: relative; padding-bottom: 160px; padding-left: 0px">
+      
+      <div class="ro-reveal" style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 1182px">
+        <p style="margin: 0; max-width: 980px; font-family: Sen, &quot;Avenir Next&quot;, &quot;Trebuchet MS&quot;, system-ui, sans-serif; font-size: 15px; line-height: 1.33; font-weight: 600; color: var(--water-900); text-wrap: pretty; letter-spacing: 0px; font-style: normal"><span style="color: rgb(43, 86, 99); font-size: 13px; letter-spacing: 2.08px; text-transform: uppercase">The approach</span></p><div class="ro-approach" style="display: flex; align-items: center; gap: 14px; width: 100%;"><p style="margin: 0; max-width: 980px; font-family: var(--font-serif); font-size: clamp(2.25rem, 4.2vw, 3.75rem); line-height: 1.12; font-weight: 300; color: var(--water-900); text-wrap: pretty; width: 100%; max-width: 847px">Healing happens on many levels at once: emotional, psychological, relational, energetic, ancestral, and spiritual.</p><img loading="lazy" decoding="async" src="/images/62766e31bbe3f3e24659b6fc9053d4b3.webp" alt="Purple Osteospermum Flower Cutout" width="1254" height="1254" class="ro-flower" style="flex: 0 0 auto; width: 344px; height: 344px; object-fit: contain;"></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 56px; max-width: 880px; width: 100%; max-width: 847px">
+          <p style="margin: 0; font: var(--text-body); color: var(--water-700);">I support people in reconnecting to their inner truth, nervous system regulation, and relational wholeness.</p>
+          <p style="margin: 0; font: var(--text-body); color: var(--water-700);">The work is trauma-informed and grounded in the body, so insight becomes embodied change.</p>
+        </div>
+      </div>
+    <svg class="ro-orn" aria-hidden="true" width="280" height="24" viewBox="0 0 280 24" style="position: absolute; left: 50%; top: -12px; margin-left: -140px; width: 280px; height: 24px; overflow: visible;"><path d="M0 14 H110" pathLength="1" class="ro-draw" style="fill: none; stroke: var(--water-300); stroke-width: 1;"></path><path d="M170 14 H280" pathLength="1" class="ro-draw" style="fill: none; stroke: var(--water-300); stroke-width: 1;"></path><circle cx="117" cy="14" r="1.5" class="ro-seed" style="fill: var(--water-500);"></circle><circle cx="163" cy="14" r="1.5" class="ro-seed" style="fill: var(--water-500);"></circle><path d="M140 2 C146 8 146 16 140 21 C134 16 134 8 140 2 Z" class="ro-petal ro-petal-c" style="fill: none; stroke: var(--water-700); stroke-width: 1;"></path><path d="M140 21 C133 19 127 14 125 7 C132 9 137 14 140 21 Z" class="ro-petal ro-petal-l" style="fill: none; stroke: var(--water-700); stroke-width: 1;"></path><path d="M140 21 C147 19 153 14 155 7 C148 9 143 14 140 21 Z" class="ro-petal ro-petal-r" style="fill: none; stroke: var(--water-700); stroke-width: 1;"></path></svg></div><section id="work" style="padding: 160px 0 0; position: relative; width: 100%; max-width: 1200px; margin-left: auto; margin-right: auto; left: 0px; right: auto">
+    
+      <h2 style="margin: 0; font-family: var(--font-serif); font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1; font-weight: 300; letter-spacing: -0.02em; height: 108px">Offerings</h2>
+      
+    
+    <div class="ro-reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+      <a class="ro-hcard" href="/offerings" style="display: flex; flex-direction: column; color: var(--text-primary); text-decoration: none; width: 100%; box-sizing: border-box; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 28px; overflow: hidden;">
+        <span class="ro-imgwrap"><img loading="lazy" decoding="async" src="/images/c28950775323235a83f9b813dd50bf4b.webp" alt="Two people at a white table, one holding a mug in both hands" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; height: auto"></span>
+        <span style="display: flex; flex-direction: column; gap: 12px; padding: 32px;">
+          <span style="font-family: var(--font-serif); font-size: 36px; line-height: 42px; font-weight: 300;">Counseling</span>
+          <span style="font: var(--text-body); color: var(--text-secondary);">Trauma-informed, relational support for individuals and couples, including sex and intimacy therapy.</span>
+        </span>
+      </a>
+      <a class="ro-hcard" href="/offerings" style="display: flex; flex-direction: column; color: var(--text-primary); text-decoration: none; width: 100%; box-sizing: border-box; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 28px; overflow: hidden;">
+        <span class="ro-imgwrap"><img loading="lazy" decoding="async" src="/images/ce195c06ddfebdf6e9eb740718a89e41.webp" alt="An open hand holding a cluster of clear quartz" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; height: auto"></span>
+        <span style="display: flex; flex-direction: column; gap: 12px; padding: 32px;">
+          <span style="font-family: var(--font-serif); font-size: 36px; line-height: 42px; font-weight: 300;">Intuitive work</span>
+          <span style="font: var(--text-body); color: var(--text-secondary);">Energy medicine, psychic and chart readings, TRE and past-life hypnotherapy.</span>
+        </span>
+      </a>
+      <a class="ro-hcard" href="/offerings" style="display: flex; flex-direction: column; color: var(--text-primary); text-decoration: none; width: 100%; box-sizing: border-box; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 28px; overflow: hidden;">
+        <span class="ro-imgwrap"><img loading="lazy" decoding="async" src="/images/e040d1beec2e22b5b4aeecfa0210721f.webp" alt="Handwritten paper tags hanging from a bare branch by a cabin window" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; height: auto"></span>
+        <span style="display: flex; flex-direction: column; gap: 12px; padding: 32px;"><span style="font-family: var(--font-serif); font-size: 36px; line-height: 42px; font-weight: 300">Circles &amp; ceremony</span>
+          <span style="font: var(--text-body); color: var(--text-secondary)">Community grief ceremonies, couples series, and circles for collective healing.</span>
+        </span>
+      </a>
+    </div>
+  <svg class="ro-orn" aria-hidden="true" width="280" height="24" viewBox="0 0 280 24" style="position: absolute; left: 50%; top: -12px; margin-left: -140px; width: 280px; height: 24px; overflow: visible;"><path d="M0 14 H110" pathLength="1" class="ro-draw" style="fill: none; stroke: var(--water-300); stroke-width: 1;"></path><path d="M170 14 H280" pathLength="1" class="ro-draw" style="fill: none; stroke: var(--water-300); stroke-width: 1;"></path><circle cx="117" cy="14" r="1.5" class="ro-seed" style="fill: var(--water-500);"></circle><circle cx="163" cy="14" r="1.5" class="ro-seed" style="fill: var(--water-500);"></circle><path d="M140 2 C146 8 146 16 140 21 C134 16 134 8 140 2 Z" class="ro-petal ro-petal-c" style="fill: none; stroke: var(--water-700); stroke-width: 1;"></path><path d="M140 21 C133 19 127 14 125 7 C132 9 137 14 140 21 Z" class="ro-petal ro-petal-l" style="fill: none; stroke: var(--water-700); stroke-width: 1;"></path><path d="M140 21 C147 19 153 14 155 7 C148 9 143 14 140 21 Z" class="ro-petal ro-petal-r" style="fill: none; stroke: var(--water-700); stroke-width: 1;"></path></svg></section><section aria-label="Kind words" style="position: relative; margin-top: 160px; min-height: 640px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+    <img loading="lazy" decoding="async" src="/images/09724636ac47c1bdd8decf961f6bfce3.webp" alt="A figure with open arms at sunset on a beach, mirrored in wet sand" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+    <div aria-hidden="true" style="position: absolute; top: -3px; left: 0; width: 100%; height: 100%; background: rgba(32, 15, 51, 0.62)"></div>
+    <figure style="position: relative; margin: 0; max-width: 900px; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; color: var(--iris-50);">
+      <blockquote style="margin: 0; font-family: var(--font-serif); font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.2; font-weight: 300; font-style: italic; text-wrap: balance;">“Before each session I step into her healing space feeling stuck and walk out balanced and renewed.”</blockquote>
+      <figcaption style="font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--iris-100);">Catalina Frank, Bend</figcaption>
+    </figure>
+  </section>
+  
+
+  
+
+  
+
+  
+
+  <section id="rtc" aria-labelledby="rtc-title" style="background: var(--iris-100);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 160px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 64px 96px;">
+      <div class="ro-reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+        <p style="margin: 0; font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--iris-700);">For couples · Self-paced course</p>
+        <h2 id="rtc-title" style="margin: 0; font-family: var(--font-serif); font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.02; font-weight: 300; letter-spacing: -0.02em; color: var(--text-primary); text-wrap: balance;">Say what's real. <em style="font-style: italic; color: var(--text-secondary);">Stay connected.</em></h2>
+        <p style="margin: 0; font: var(--text-body); color: var(--text-secondary);">Relational Transparent Communication (RTC) is a method I developed to help partners understand each other, especially when the words are hard to find. Four guided practices walk you through sharing what's happening inside, listening well, pausing when it gets heated, and repairing a hard moment.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 8px;">
+          <a class="ro-btn ro-btn-primary ro-btn-ext" href="https://rtc-rooted-and-open.familiarolm3.chatgpt.site/" target="_blank" rel="noopener" aria-label="Try the first practice free (opens the RTC course site in a new tab)">Try the first practice free<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+          
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 20px; color: var(--text-secondary);">Opens the RTC course site. Educational, not a substitute for therapy.</p>
+      </div>
+      <div class="ro-reveal" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+        <p style="margin: 0; font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--iris-700);">The five prompts</p>
+        <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--iris-300);">
+          <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--iris-300);">
+            <span style="font-family: var(--font-serif); font-size: 28px; line-height: 32px; font-weight: 300; font-style: italic; color: var(--iris-500);">1</span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 300; color: var(--text-primary);">What happened</span></span>
+          </li>
+          <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--iris-300);">
+            <span style="font-family: var(--font-serif); font-size: 28px; line-height: 32px; font-weight: 300; font-style: italic; color: var(--iris-500);">2</span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 300; color: var(--text-primary);">What you felt</span></span>
+          </li>
+          <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--iris-300);">
+            <span style="font-family: var(--font-serif); font-size: 28px; line-height: 32px; font-weight: 300; font-style: italic; color: var(--iris-500);">3</span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 300; color: var(--text-primary);">The story you told yourself</span></span>
+          </li>
+          <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--iris-300);">
+            <span style="font-family: var(--font-serif); font-size: 28px; line-height: 32px; font-weight: 300; font-style: italic; color: var(--iris-500);">4</span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 300; color: var(--text-primary);">What you needed</span></span>
+          </li>
+          <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--iris-300);">
+            <span style="font-family: var(--font-serif); font-size: 28px; line-height: 32px; font-weight: 300; font-style: italic; color: var(--iris-500);">5</span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 300; color: var(--text-primary);">What you're asking for</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="circles" style="background: var(--water-700); color: var(--water-100);">
+    
+  <section id="about" style="background-color: var(--surface-card); color: rgb(32, 15, 51); width: 100%">
+    
+      
+      
+    
+    
+    
+  <section id="journal" style="max-width: 1320px; margin: 0 auto; padding: 0 24px 176px; display: flex; flex-direction: column; gap: 48px; padding-top: 176px; width: 100%; max-width: 1200px; padding-right: 0px; padding-left: 0px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; width: 100%">
+      <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.05; font-weight: 300;">From the library</h2>
+      <a href="/library" style="font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">Visit the library →</a>
+    </div>
+    <div class="ro-reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; width: 100%">
+        <a class="ro-hrow" href="/library" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
+          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">June 11, 2026</span>
+          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">My child says they see spirits: how parents can respond with curiosity, grounding, and support</span>
+        </a>
+        <a class="ro-hrow" href="/library" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
+          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">January 27, 2026</span>
+          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">TRE (trauma release exercises)</span>
+        </a>
+        <a class="ro-hrow" href="/library" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-strong); text-decoration: none; color: var(--text-primary); text-align: left;">
+          <span style="font-size: 14px; line-height: 20px; color: var(--text-muted);">January 23, 2026</span>
+          <span style="font-family: &quot;Proza Libre&quot;, &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 19px; line-height: 1.58; font-weight: 400; letter-spacing: 0px; font-style: normal">Embodiment: reconnecting mind, body, and presence</span>
+        </a>
+      </div>
+  </section>
+  </section></section>
+
+  
+
+</main>
+<footer>
+  <section id="contact" data-theme="dark" style="background: var(--water-900); color: var(--water-100);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 160px 24px 64px; display: flex; flex-direction: column; gap: 40px;">
+      <h2 class="ro-reveal" style="margin: 0; font-family: Newsreader, Georgia, &quot;Times New Roman&quot;, serif; font-size: clamp(3.5rem, 6.5vw, 5.5rem); line-height: 1.05; font-weight: 300; letter-spacing: -1.76px; color: #faf8f5; font-style: normal">Begin with a <em style="font-style: italic;">conversation.</em></h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; border-top: 1px solid var(--water-700);">
+        <span style="font: var(--text-body);">rootedandopen@gmail.com · (541) 306-8466 · Bend, Oregon</span>
+        <a class="ro-btn ro-btn-primary" href="mailto:rootedandopen@gmail.com?subject=Session%20request">Request a session</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 80px; font-size: 14px; line-height: 22px; color: var(--water-300);">
+        <span style="font-family: var(--font-serif); font-size: 22px; line-height: 28px; color: #faf8f5;">Rooted&amp;Open</span>
+        <span>Shanti O'Connor, MS, NCC</span>
+      </div>
+    </div>
+  </section>
+</footer>
+</div>
+<script>
+(function () {
+  var hdr = document.querySelector('.ro-hdr'), btn = hdr && hdr.querySelector('.ro-menu-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var open = hdr.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  hdr.querySelectorAll('.ro-nav a').forEach(function (a) { a.addEventListener('click', function () { hdr.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }); });
+})();
+</script>
+
+</body>
+</html>
