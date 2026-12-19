@@ -339,6 +339,11 @@ def home(body, script):
                       r'\1 class="ro-flower" style="flex: 0 0 auto; width: 344px; height: 344px; object-fit: contain;"', body)
     if not (n and k):
         raise SystemExit("home: approach flower markup changed; update tools/build.py")
+    # hero: the canvas gives the heading row a fixed height with the heading pinned to the top;
+    # keep that as a minimum so the top alignment survives the fixed-height cleanup
+    body, n = re.subn(r'(justify-content: space-between; gap: 40px;) height: 437px', r'\1 min-height: 437px', body, count=1)
+    if not n:
+        raise SystemExit("home: hero markup changed; update tools/build.py")
     # "From the library": the three newest posts
     m = re.search(r'(<section id="journal".*?<div class="ro-reveal"[^>]*>)(.*?)(\s*</div>\s*</section>)', body, re.S)
     tpl = re.search(r'<a class="ro-hrow" href="Journal.dc.html".*?</a>', m[2], re.S)
