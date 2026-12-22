@@ -402,10 +402,12 @@ POST_CSS = """
 .ro-related{max-width:1200px;margin:0 auto;padding:96px 24px 160px;border-top:1px solid var(--border-strong);display:flex;flex-direction:column;gap:40px;box-sizing:border-box}
 .ro-related h2{margin:0;font-family:var(--font-serif);font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.1;font-weight:300}
 .ro-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
-.ro-related-grid a{display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--border-strong);text-decoration:none;color:var(--text-primary)}
-.ro-related-grid a span:first-child{font-size:14px;line-height:20px;color:var(--text-muted)}
-.ro-related-grid a span:last-child{font:var(--text-body);font-size:19px}
-.ro-related-grid a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+.ro-related-grid a{display:flex;flex-direction:column;gap:8px;margin:0 -16px;padding:24px 16px;border-top:1px solid var(--border-strong);border-radius:0 0 16px 16px;text-decoration:none;color:var(--text-primary);transition:background-color .2s ease,border-color .2s ease}
+.ro-related-grid a span{font-size:14px;line-height:20px;color:var(--text-muted)}
+.ro-related-grid h3{margin:0;font-family:var(--font-serif);font-size:24px;line-height:1.25;font-weight:300}
+.ro-related-grid a:hover,.ro-related-grid a:focus-visible{background-color:var(--iris-100);border-top-color:var(--water-900);color:var(--text-primary)}
+.ro-related-grid a:hover h3,.ro-related-grid a:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ro-related-grid a:focus-visible{outline:2px solid var(--water-700);outline-offset:2px}
 """
 
 def build_posts(lib_styles, lib_body):
@@ -415,7 +417,7 @@ def build_posts(lib_styles, lib_body):
     for p in POSTS:
         related = [q for q in POSTS if q["topic"] == p["topic"] and q is not p][:3]
         related += [q for q in POSTS if q is not p and q not in related][:3 - len(related)]
-        rel = "\n".join(f'      <a href="/library/{q["slug"]}"><span>{fmt_date(q["date"])} · {q["topic"]}</span><span>{html.escape(q["title"])}</span></a>' for q in related)
+        rel = "\n".join(f'      <a href="/library/{q["slug"]}"><span>{fmt_date(q["date"])} · {q["topic"]}</span><h3>{html.escape(q["title"])}</h3></a>' for q in related)
         main = f"""
   <article>
     <header class="ro-post-head">
