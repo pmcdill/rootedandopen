@@ -465,6 +465,8 @@ def build():
     top = top.replace("</style>", ".ro-bar{background:rgba(250,248,245,.92);color:#142e37}\n</style>", 1)
     (OUT / "404.html").write_text(top + nf + bottom)
     print("wrote 404.html")
+    import booking
+    booking.apply(OUT)
 
 if __name__ == "__main__":
     build()
