@@ -27,5 +27,6 @@ Static site for rootedandopen.com (Shanti O'Connor, MS, NCC), deployed by Vercel
 
 - Booking: Acuity Scheduling embed on `/book`.
 - Content editing: hosted Pages CMS (app.pagescms.org).
+- Traffic: Vercel Web Analytics (script in each template head). Do not add advertising pixels or Google Analytics without asking: this is a therapy practice.
 - Other forms: `mailto:` links.
 - Newsreader font: Google Fonts. Other fonts are self-hosted.
