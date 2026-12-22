@@ -1,17 +1,28 @@
 # Rooted & Open — rootedandopen.com
 
-Static site for Shanti O'Connor, MS, NCC. Hosted on Vercel; output lives in `site/`.
+Static site for Shanti O'Connor, MS, NCC, hosted on Vercel.
+
+## Editing content
+
+Sign in at <https://app.pagescms.org> and open this project. You can edit library posts, events, fees, offerings, "Kind words", "In the press" and contact details. Saving commits to the branch you have open; a save to `main` publishes the site within a few minutes. Turn on **Draft** to keep a post or event off the website. This repository is public, so drafts are still visible on GitHub.
+
+Session types and availability for booking are managed in Acuity, not here.
 
 ## Layout
-- `site/` — the built, deployable site (HTML, CSS, fonts, images). Vercel serves this folder.
-- `tools/build.py` — regenerates `site/` from the Claude design canvas export.
-- `content/posts.json` — the 38 blog posts migrated from the old Squarespace blog (title, date, topic, excerpt, HTML body). Each becomes `/library/<slug>`; old `/blog/...` URLs redirect in `vercel.json`. Add or edit posts here, then rebuild.
-- `static/` — favicon and robots.txt (copied into `site/` on build; the sitemap is generated).
-- `vercel.json` — clean URLs, cache headers, and redirects from the old WordPress paths.
 
-## Updating
-1. Edit the design canvas, then download its project files.
-2. `python3 tools/build.py <canvas project dir> <image blob dir>` (needs Pillow).
-3. Commit and push to `main` — Vercel deploys automatically.
+- `content/` — everything editable in Pages CMS (configured in `.pages.yml`).
+- `src/` — page templates, the post template, repeated snippets (`partials/`) and static files.
+- `tools/build.py` — builds `dist/` from `src/` and `content/`. Vercel runs it on every deploy.
+- `vercel.json` — build command, clean URLs, cache headers and redirects from the old sites.
 
-Forms are `mailto:` links to rootedandopen@gmail.com for now.
+## Building locally
+
+```bash
+python3 tools/build.py
+```
+
+Only the Python standard library is needed. `dist/` is not committed.
+
+The design canvas is no longer the source of the site. Changes made there have to be copied into `src/`.
+
+Forms are `mailto:` links for now.

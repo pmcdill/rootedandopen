@@ -1,0 +1,202 @@
+# What Pages CMS can edit. Docs: https://pagescms.org/docs/configuration/
+media:
+  input: src/static/images
+  output: /images
+  categories: [image]
+  rename: safe
+  maxsize: 2MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: Library posts
+    type: collection
+    path: content/posts
+    filename: '{primary}.json'
+    operations:
+      rename: false
+    view:
+      fields: [title, date, topic, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, topic]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: topic
+        label: Topic
+        type: select
+        required: true
+        options:
+          values: [Body, Circles, Healing, Relationships, Spirit]
+      - name: excerpt
+        label: Short summary
+        type: text
+        required: true
+        description: One or two sentences. Shown on the Library page and in search results.
+      - name: body
+        label: Post
+        type: rich-text
+        required: true
+        options:
+          format: html
+      - name: image
+        label: Image (optional)
+        type: image
+        description: Used when this is the newest post, and when the link is shared.
+      - name: image_alt
+        label: Image description
+        type: string
+        description: What the image shows, for people using screen readers.
+      - name: draft
+        label: Draft (keep off the website)
+        type: boolean
+        default: false
+
+  - name: events
+    label: Events (circles and ceremonies)
+    type: file
+    path: content/events.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: start
+        label: Start date
+        type: date
+        default: ''
+        description: Leave blank if dates are not set yet.
+      - name: end
+        label: End date
+        type: date
+        default: ''
+        description: The event is hidden after this date (or after the start date if blank).
+      - name: location
+        label: Location
+        type: string
+      - name: details
+        label: Line above the name (optional)
+        type: string
+        description: Overrides the automatic date and location, for example "Feb 25–27, 2027 · The Hive, Bend".
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: image
+        label: Image
+        type: image
+      - name: image_alt
+        label: Image description
+        type: string
+      - name: link
+        label: Button link
+        type: string
+        description: Registration or information page, starting with https:// or /. Leave blank for an email waitlist.
+      - name: button
+        label: Button text
+        type: string
+        default: Join the waitlist
+      - name: draft
+        label: Draft (keep off the website)
+        type: boolean
+        default: false
+
+  - name: fees
+    label: Fees
+    type: file
+    path: content/fees.json
+    operations:
+      delete: false
+    fields:
+      - name: rows
+        label: Sessions
+        type: object
+        list: true
+        fields:
+          - { name: session, label: Session, type: string, required: true }
+          - { name: length, label: Length, type: string }
+          - { name: fee, label: Fee, type: string }
+      - name: note
+        label: Note under the table
+        type: text
+
+  - name: offerings
+    label: Offerings
+    type: file
+    path: content/offerings.json
+    operations:
+      delete: false
+    fields:
+      - name: counseling
+        label: Counseling
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Name, type: string, required: true }
+          - { name: tag, label: Small line under the name, type: string }
+          - { name: description, label: Description, type: text, required: true }
+      - name: intuitive
+        label: Intuitive work
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Name, type: string, required: true }
+          - { name: tag, label: Small line under the name, type: string }
+          - { name: description, label: Description, type: text, required: true }
+
+  - name: kind_words
+    label: Kind words
+    type: file
+    path: content/kind-words.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: quote
+        label: Quote (without quotation marks)
+        type: text
+        required: true
+        description: "NBCC ethics limits soliciting testimonials from current and former clients. Check the code before adding one."
+      - name: name
+        label: Name as shown
+        type: string
+        required: true
+
+  - name: press
+    label: In the press
+    type: file
+    path: content/press.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - { name: title, label: Headline, type: string, required: true }
+      - { name: outlet, label: Publication and author, type: string }
+      - { name: url, label: Link to the article, type: string }
+
+  - name: contact
+    label: Contact details
+    type: file
+    path: content/settings.json
+    operations:
+      delete: false
+    fields:
+      - { name: email, label: Email, type: string, required: true }
+      - { name: phone, label: Phone, type: string, required: true }
+      - { name: location, label: Location, type: string, required: true }

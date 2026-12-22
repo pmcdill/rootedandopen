@@ -1,0 +1,30 @@
+{
+ "rows": [
+  {
+   "session": "Counseling",
+   "length": "60 minutes",
+   "fee": "$150"
+  },
+  {
+   "session": "Energy healing",
+   "length": "60 minutes",
+   "fee": "$150"
+  },
+  {
+   "session": "Intuitive/psychic reading",
+   "length": "60 minutes",
+   "fee": "$150"
+  },
+  {
+   "session": "Astrology/Human Design reading",
+   "length": "60 minutes",
+   "fee": "$150"
+  },
+  {
+   "session": "Couples therapy",
+   "length": "90 minutes",
+   "fee": "$175"
+  }
+ ],
+ "note": "Remote sessions by Zoom, FaceTime or phone are the same length and fee. Times are in Pacific Time."
+}

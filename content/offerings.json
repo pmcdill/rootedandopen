@@ -1,0 +1,41 @@
+{
+ "counseling": [
+  {
+   "title": "Individual counseling",
+   "tag": "In Bend or remote",
+   "description": "Trauma-informed, relational support through life transitions, grief, emotional overwhelm, attachment wounds and identity shifts, with attention to the nervous system as well as the story."
+  },
+  {
+   "title": "Couples counseling",
+   "tag": "In Bend or remote",
+   "description": "Cultivating presence, emotional safety, authentic communication, and nervous system awareness so partners can move from reactivity into intimacy, navigate conflict, rebuild trust, and stay with one another during discomfort."
+  },
+  {
+   "title": "Sex and intimacy therapy",
+   "tag": "Individuals and couples",
+   "description": "A type of talk therapy for individuals and couples experiencing challenges with sexual satisfaction. Physical, psychological, and emotional factors are all held with care."
+  }
+ ],
+ "intuitive": [
+  {
+   "title": "Intuitive energy medicine",
+   "tag": "60 minutes",
+   "description": "Combines intuitive and psychic guidance with the ancient art of energy healing, supporting emotional processing, energetic clearing, and ancestral healing."
+  },
+  {
+   "title": "Psychic reading",
+   "tag": "In Bend or remote",
+   "description": "Gentle, attuned insight into what is unfolding beneath the surface of your life. I tune into your energetic field, emotional landscape, and relational patterns to bring clarity, reflection, and deeper self-understanding."
+  },
+  {
+   "title": "Human Design and astrology reading",
+   "tag": "In Bend or remote",
+   "description": "An invitation to remember who you are beneath conditioning, survival strategies, and inherited patterns, weaving together Human Design and astrology into a multidimensional map of your energy."
+  },
+  {
+   "title": "TRE",
+   "tag": "Tension and trauma release exercises",
+   "description": "Simple movements that help the body release deep muscular tension through natural, self-regulated tremoring."
+  }
+ ]
+}
