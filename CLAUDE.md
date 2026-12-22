@@ -12,6 +12,7 @@ Static site for rootedandopen.com (Shanti O'Connor, MS, NCC), deployed by Vercel
   |---|---|
   | Page copy and layout (home, about, offerings, library, grief ceremony) | canvas export (not in repo) |
   | Page titles, meta descriptions, emails, head CSS, inline JS, post template, 404 | `tools/build.py` |
+  | Fees table on `/offerings` | `FEES` in `tools/build.py` |
   | `/book` page and "Request a session" links | `tools/booking.py` |
   | Blog posts | `content/posts.json` |
   | Fonts, tokens, component CSS, images | canvas export |
