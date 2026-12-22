@@ -91,10 +91,12 @@ a{color:#2b5663}a:hover{color:#142e37}
 .ro-related{max-width:1200px;margin:0 auto;padding:96px 24px 160px;border-top:1px solid var(--border-strong);display:flex;flex-direction:column;gap:40px;box-sizing:border-box}
 .ro-related h2{margin:0;font-family:var(--font-serif);font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.1;font-weight:300}
 .ro-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
-.ro-related-grid a{display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--border-strong);text-decoration:none;color:var(--text-primary)}
-.ro-related-grid a span:first-child{font-size:14px;line-height:20px;color:var(--text-muted)}
-.ro-related-grid a span:last-child{font:var(--text-body);font-size:19px}
-.ro-related-grid a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+.ro-related-grid a{display:flex;flex-direction:column;gap:8px;margin:0 -16px;padding:24px 16px;border-top:1px solid var(--border-strong);border-radius:0 0 16px 16px;text-decoration:none;color:var(--text-primary);transition:background-color .2s ease,border-color .2s ease}
+.ro-related-grid a span{font-size:14px;line-height:20px;color:var(--text-muted)}
+.ro-related-grid h3{margin:0;font-family:var(--font-serif);font-size:24px;line-height:1.25;font-weight:300}
+.ro-related-grid a:hover,.ro-related-grid a:focus-visible{background-color:var(--iris-100);border-top-color:var(--water-900);color:var(--text-primary)}
+.ro-related-grid a:hover h3,.ro-related-grid a:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ro-related-grid a:focus-visible{outline:2px solid var(--water-700);outline-offset:2px}
 
 .ro-skip{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:9999px;background:#142e37;color:#faf8f5;font-family:var(--font-display);font-size:14px;font-weight:600;text-decoration:none}
 .ro-skip:focus{top:16px;color:#faf8f5}
@@ -219,9 +221,9 @@ img{max-width:100%}
   <section class="ro-related" aria-labelledby="more-h">
     <h2 id="more-h">More from the library</h2>
     <div class="ro-related-grid">
-      <a href="/library/tarot"><span>October 19, 2025 · Spirit</span><span>Tarot</span></a>
-      <a href="/library/psychic-attacks"><span>October 17, 2025 · Spirit</span><span>Psychic Attacks</span></a>
-      <a href="/library/the-saboteur-archetype"><span>October 23, 2018 · Spirit</span><span>The Saboteur Archetype</span></a>
+      <a href="/library/tarot"><span>October 19, 2025 · Spirit</span><h3>Tarot</h3></a>
+      <a href="/library/psychic-attacks"><span>October 17, 2025 · Spirit</span><h3>Psychic Attacks</h3></a>
+      <a href="/library/the-saboteur-archetype"><span>October 23, 2018 · Spirit</span><h3>The Saboteur Archetype</h3></a>
     </div>
   </section>
 </main>
