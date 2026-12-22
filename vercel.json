@@ -301,12 +301,12 @@
     },
     {
       "source": "/connect",
-      "destination": "/#contact",
+      "destination": "/book",
       "permanent": true
     },
     {
       "source": "/contact",
-      "destination": "/#contact",
+      "destination": "/book",
       "permanent": true
     }
   ],
