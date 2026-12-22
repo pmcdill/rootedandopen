@@ -290,6 +290,12 @@ def about(body, script):
     css = '.ro-dotbtn{background:transparent}.ro-dotbtn[aria-current="true"]{background:var(--water-700)}'
     return body, js, css
 
+ROW_TITLE = re.compile(r'<span (style="[^"]*?)font-size: 28px; line-height: 36px;([^"]*)">([^<]*)</span>')
+ROW_CSS = ('.ro-post{transition:transform .35s ease,background-color .2s ease}'
+           '.ro-post:hover,.ro-post:focus-visible{background-color:var(--iris-100)}'
+           '.ro-post:hover h3,.ro-post:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}'
+           '.ro-post:focus-visible{outline:2px solid var(--water-700);outline-offset:-2px}')
+
 def library(body, script):
     m = re.search(r'<sc-for list="\{\{chips\}\}" as="c">\s*(.*?)\s*</sc-for>', body, re.S)
     chips = []
@@ -305,7 +311,11 @@ def library(body, script):
     for i, p in enumerate(POSTS[1:]):
         more = ' data-more hidden' if i >= ROWS_SHOWN else ''
         r = m[1].replace('<a class="ro-hrow ro-in" href="#posts"', f'<a class="ro-hrow ro-in ro-post" href="/library/{p["slug"]}" data-topic="{p["topic"]}"{more}')
+        r = r.replace('padding: 30px 8px;', 'padding: 24px 16px;')
         r = r.replace('{{p.date}}', fmt_date(p["date"])).replace('{{p.title}}', html.escape(p["title"])).replace('{{p.topic}}', p["topic"])
+        r, k = ROW_TITLE.subn(r'<h3 \1margin: 0; font-size: 22px; line-height: 30px;\2">\3</h3>', r)
+        if not k:
+            raise SystemExit("library: post row title markup changed; update tools/build.py")
         rows.append(r)
     body = body[:m.start()] + "\n".join(rows) + body[m.end():]
     body = re.sub(r'<sc-if value="\{\{empty\}\}">\s*(<p )(.*?</p>)\s*</sc-if>',
@@ -350,7 +360,7 @@ def library(body, script):
   more.addEventListener('click', function () { all = true; apply(); });
 })();
 </script>"""
-    css = '.ro-chip{background:transparent;color:var(--water-900);border-color:var(--water-300)}.ro-chip[aria-pressed="true"]{background:var(--water-900);color:#faf8f5;border-color:var(--water-900)}'
+    css = '.ro-chip{background:transparent;color:var(--water-900);border-color:var(--water-300)}.ro-chip[aria-pressed="true"]{background:var(--water-900);color:#faf8f5;border-color:var(--water-900)}' + ROW_CSS
     return body, js, css
 
 def home(body, script):
