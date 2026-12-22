@@ -8,6 +8,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/admin",
+      "destination": "https://app.pagescms.org/github/pmcdill/rootedandopen/main",
+      "permanent": false
+    },
+    {
       "source": "/our-story",
       "destination": "/about",
       "permanent": true
