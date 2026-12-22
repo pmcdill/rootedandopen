@@ -191,6 +191,28 @@ def finish(body):
 # ---------------------------------------------------------------- page specifics
 ACC_BTN = re.compile(r'<sc-for list="\{\{(\w+)\}\}" as="it">\s*(.*?)\s*</sc-for>', re.S)
 
+# Session fees shown on /offerings; these replace the canvas table's rows.
+FEES = [
+    ("Counseling", "60 minutes", "$150"),
+    ("Energy healing", "60 minutes", "$150"),
+    ("Intuitive/psychic reading", "60 minutes", "$150"),
+    ("Astrology/Human Design reading", "60 minutes", "$150"),
+    ("Couples therapy", "90 minutes", "$175"),
+]
+
+def fee_rows(body):
+    def render(m):
+        rows = []
+        for i, (name, length, fee) in enumerate(FEES):
+            last = " border-bottom: 1px solid var(--water-300);" if i == len(FEES) - 1 else ""
+            rows.append(f'<tr style="border-top: 1px solid var(--water-300);{last}"><td style="padding: 18px 0;">{name}</td>'
+                        f'<td style="padding: 18px 12px; white-space: nowrap;">{length}</td><td style="padding: 18px 0; text-align: right;">{fee}</td></tr>')
+        return m[1] + "\n            " + "\n            ".join(rows) + "\n          " + m[2]
+    body, n = re.subn(r'(<section id="fees".*?<tbody>).*?(</tbody>)', render, body, count=1, flags=re.S)
+    if not n:
+        raise SystemExit("offerings: fees table markup changed; update tools/build.py")
+    return body
+
 def offerings(body, script):
     data = {}
     for key in ("counseling", "intuitive"):
@@ -230,7 +252,7 @@ document.querySelectorAll('.ro-acc').forEach(function (btn) {
 });
 </script>'''
     css = '.ro-acc[aria-expanded="true"] .ro-acc-icon{transform:rotate(180deg)}'
-    return body, js, css
+    return fee_rows(body), js, css
 
 def about(body, script):
     quotes = eval(re.search(r'var data = (\[.*?\]);', script, re.S)[1].replace("{ text:", "{ 'text':").replace(", cite:", ", 'cite':"))
