@@ -9,8 +9,8 @@ import html, re, sys
 from pathlib import Path
 
 ACUITY = "https://app.acuityscheduling.com/schedule.php?owner=41112299"
-HEADER_LABEL = "Book a free call"
-BUTTON_LABEL = "Book a free 15-min call"
+HEADER_LABEL = "Request a session"
+BUTTON_LABEL = "Request a session"
 
 _SESSION = r'href="mailto:rootedandopen@gmail\.com\?subject=Session%20request">Request a session</a>'
 
@@ -35,8 +35,8 @@ def book_page(index_html):
     """Build /book from the homepage's header and footer."""
     top = index_html[:index_html.index('<main id="main">') + len('<main id="main">')]
     bottom = index_html[index_html.index('</main>'):]
-    title = "Book a free 15-minute call · Rooted&Open"
-    desc = "Book a free 15-minute call with Shanti O'Connor, MS, NCC to talk about what brings you here and whether working together is a good fit."
+    title = "Request a session · Rooted&Open"
+    desc = "Request a session with Shanti O'Connor, MS, NCC. Every session begins with a free 15-minute call to talk about what brings you here and whether working together is a good fit."
     top = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)}</title>', top, count=1)
     top = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m[1] + html.escape(desc) + '"', top)
     top = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m[1] + html.escape(title) + '"', top)
@@ -45,9 +45,9 @@ def book_page(index_html):
     top = top.replace("</style>", BOOK_CSS + "</style>", 1)
     main = f"""
   <section class="ro-book" aria-labelledby="book-h">
-    <p class="ro-eyebrow">Free · 15 minutes</p>
-    <h1 id="book-h">Book a free <em style="font-style: italic; white-space: nowrap;">15-minute</em> <em style="font-style: italic;">call.</em></h1>
-    <p class="ro-lede">A short call to talk about what brings you here, answer your questions, and see whether working together feels like a good fit. There's no cost and no commitment.</p>
+    <p class="ro-eyebrow">Book online</p>
+    <h1 id="book-h">Request a <em style="font-style: italic;">session.</em></h1>
+    <p class="ro-lede">Every session begins with a free 15-minute call to talk about what brings you here, answer your questions, and see whether working together feels like a good fit. There's no cost and no commitment.</p>
     <div class="ro-book-frame">
       <iframe src="{ACUITY}&amp;ref=embedded_csp" title="Book a free 15-minute call with Shanti" loading="lazy"></iframe>
     </div>
