@@ -4,7 +4,7 @@ Static site for Shanti O'Connor, MS, NCC, hosted on Vercel.
 
 ## Editing content
 
-Sign in at <https://app.pagescms.org> and open this project. You can edit library posts, events, fees, offerings, "Kind words", "In the press" and contact details. Saving commits to the branch you have open; a save to `main` publishes the site within a few minutes. Turn on **Draft** to keep a post or event off the website. This repository is public, so drafts are still visible on GitHub.
+Go to <https://rootedandopen.com/admin> (it forwards to Pages CMS) and sign in. You can edit library posts, events, fees, offerings, "Kind words", "In the press" and contact details. Saving commits to the branch you have open; a save to `main` publishes the site within a few minutes. Turn on **Draft** to keep a post or event off the website. This repository is public, so drafts are still visible on GitHub.
 
 Session types and availability for booking are managed in Acuity, not here.
 
