@@ -200,3 +200,16 @@ content:
       - { name: email, label: Email, type: string, required: true }
       - { name: phone, label: Phone, type: string, required: true }
       - { name: location, label: Location, type: string, required: true }
+
+  - name: traffic
+    label: Website traffic
+    type: file
+    path: content/traffic.json
+    operations:
+      delete: false
+    fields:
+      - name: dashboard
+        label: Traffic dashboard
+        type: string
+        readonly: true
+        description: "[Open the website traffic dashboard](https://rootedandopen.com/admin/stats) to see views, visitors, most viewed pages and where visitors are. It asks for the dashboard password the first time."
