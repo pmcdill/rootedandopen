@@ -10,6 +10,7 @@ Static site for rootedandopen.com (Shanti O'Connor, MS, NCC), deployed by Vercel
 | Which of those the client can edit | `.pages.yml` |
 | Page copy, layout, styles | `src/pages/`, `src/post.html`, `src/partials/` |
 | Listing, sorting and filtering logic | `tools/build.py` |
+| Traffic counting and dashboard | `api/`, `src/static/admin/stats.html`, `src/static/track.js` |
 | Fonts, tokens, component CSS, images, favicon, robots.txt | `src/static/` |
 
 - Run `python3 tools/build.py` after any change. It deletes and rebuilds `dist/`, which is not committed. Never edit `dist/`.
