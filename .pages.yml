@@ -69,7 +69,10 @@ content:
     label: Events (circles and ceremonies)
     type: file
     path: content/events.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
     operations:
       delete: false
     fields:
@@ -127,7 +130,10 @@ content:
       - name: rows
         label: Sessions
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{session}"
         fields:
           - { name: session, label: Session, type: string, required: true }
           - { name: length, label: Length, type: string }
@@ -146,7 +152,10 @@ content:
       - name: counseling
         label: Counseling
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
         fields:
           - { name: title, label: Name, type: string, required: true }
           - { name: tag, label: Small line under the name, type: string }
@@ -154,7 +163,10 @@ content:
       - name: intuitive
         label: Intuitive work
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
         fields:
           - { name: title, label: Name, type: string, required: true }
           - { name: tag, label: Small line under the name, type: string }
@@ -164,7 +176,10 @@ content:
     label: Kind words
     type: file
     path: content/kind-words.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
     operations:
       delete: false
     fields:
@@ -182,7 +197,10 @@ content:
     label: In the press
     type: file
     path: content/press.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
     operations:
       delete: false
     fields:
