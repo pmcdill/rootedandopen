@@ -86,3 +86,17 @@ without a session.
   handle. Don't guess the handle.
 - Whether the "Request a session" label change and the /book page heading update
   ("Request a session." / "Book online") are already on main. If not, do those first.
+
+## What the current course site shows (checked 2026-12-28)
+
+No lesson text is copied here, because this repository is public.
+
+- The site opens without a login. The landing page and practice 1 are free; saving progress uses ChatGPT sign-in.
+- There are ten practice pages: Revealing 1–4, a repeatable "Ten-minute home practice", and Receiving 1–5. The nine-lesson count excludes the home practice.
+- Each lesson has a title, duration, intro, numbered steps, a speaker example, a listener example and a reflection prompt.
+- Check-in skills, Revealing and home practice: Naming feelings and needs; Checking an assumption; Listening and feeling heard.
+- Check-in skills, Receiving: Staying present in my body; Listening without defending; Receiving and feeling heard.
+- Price shown: $69 per couple for the first 10 couples, then $89, one-time.
+- Check-ins are currently private to each partner's account.
+- The page also has a "Your privacy" note and an "Is this right for you?" section (abuse and safety guidance with hotline numbers). Carry the safety guidance over to /rtc.
+- Lesson text retrieved: practice 1 only (free). The others are behind the course's access gate and still needed.
