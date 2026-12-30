@@ -100,3 +100,11 @@ No lesson text is copied here, because this repository is public.
 - Check-ins are currently private to each partner's account.
 - The page also has a "Your privacy" note and an "Is this right for you?" section (abuse and safety guidance with hotline numbers). Carry the safety guidance over to /rtc.
 - Lesson text retrieved: practice 1 only (free). The others are behind the course's access gate and still needed.
+
+## Decisions (2026-12-30)
+
+- Separate check-in ratings for each partner.
+- Price stays as shown on the current site: $69 per couple for the first 10 couples, then $89.
+- No Venmo handle on the site. Buyers email Shanti.
+- Practice 1 stays free.
+- The ten-minute home practice is included, alongside the nine practices.
